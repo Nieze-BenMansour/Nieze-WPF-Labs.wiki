@@ -59,7 +59,7 @@ Add canvas elements to the left side of the window to display shapes.
 ```
 # Step 4: Add Main Content Area
 
-##Description
+## Description
 Add the main content area with form inputs and a submit button.
 
 ### Code 
@@ -137,12 +137,13 @@ namespace Nieze.WPF.Labs.Lab3
     }
 }
 ```
-= Step 7: Create UserViewModel Class =
+# Step 7: Create UserViewModel Class
 
-== Description ==
+## Description
 Create a `UserViewModel` class to handle data binding
 
-== Code ==
+### Code 
+
 ```csharp
 namespace Nieze.WPF.Labs.Lab3;
 
