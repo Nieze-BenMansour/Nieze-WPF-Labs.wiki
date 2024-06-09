@@ -89,57 +89,50 @@ Add the Canvas elements content next to Copyright text boxes.
 # Step 5: Add Responsive Buttons
 
 ## Description
-Add responsive buttons in two sets, aligned horizontally.
+Create a main DockPanel and add into it a horizontal buttons. 
 
 ### Code 
 
 ```xml
-<!-- Grid for Buttons -->
-<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch">
-    <!-- First set of buttons in DockPanel -->
-    <DockPanel>
-        <!-- Button1 -->
-        <Button 
-            Height="30px"
-            Width="100px"
-            Margin="10,10,10,10"
-            Content="Button1"/>
-        <!-- Button2 -->
-        <Button 
-            Height="30px"
-            Width="100px"
-            Margin="10,10,10,10"
-            Content="Button2"/>
-        <!-- Button3 -->
-        <Button 
-            Height="30px"
-            Width="100px"
-            Margin="10,10,10,10"
-            Content="Button3"/>
-    </DockPanel>
-    <!-- Second set of buttons in StackPanel -->
-    <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
-        <!-- Button4 -->
-        <Button 
-            Height="30px"
-            Width="100px"
-            Margin="10,10,10,10"
-            Content="Button4"/>
-        <!-- Button5 -->
-        <Button 
-            Height="30px"
-            Width="100px"
-            Margin="10,10,10,10"
-            Content="Button5"/>
-        <!-- Button6 -->
-        <Button 
-            Height="30px"
-            Width="100px"
-            Margin="10,10,10,10"
-            Content="Button6"/>
+<DockPanel Background="Bisque">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch">
+        <!-- Grid for Buttons -->
+        <WrapPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+            <Button 
+             Height="30px"
+             Margin="10,10,10,10"
+             Content="Button1"/>
+            <Button 
+             Height="30px"
+             Margin="10,10,10,10"
+             Content="Button2"/>
+            <Button 
+             Height="30px"
+             Margin="10,10,10,10"
+             Content="Button3"/>
+            <Button 
+             Height="30px"
+             Margin="10,10,10,10"
+             Content="Button4"/>
+            <Button 
+             Height="30px"
+             Margin="10,10,10,10"
+             Content="Button5"/>
+            <Button 
+             Height="30px"
+             Margin="10,10,10,10"
+             Content="Button6"/>
+        </WrapPanel>
+
     </StackPanel>
-</StackPanel>
+</DockPanel>
 ```
+
+✅ Now it might looks like 
+
+![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/d76f69a8-6d97-465f-aff8-0b0bbef65fce)
+
+
 # Step 6: Build and Run the Application 
 
 ## Description
