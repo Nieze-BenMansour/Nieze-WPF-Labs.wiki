@@ -1,17 +1,18 @@
 # Step 1: Create a new WPF Project
 
 1. Open Visual Studio.
-2. Create a new WPF App (.NET Core/.NET Framework) project.
-3. Name the project as desired.
+2. Create a new WPF App (.NET Core) project.
+3. Name the project with WPF.Labs.Lab3 .
 
 # Step 2: Modify MainWindow.xaml
 
+## Description
 Replace the existing XAML code in `MainWindow.xaml` with the following code to create the basic layout of the window.
 
 ### Code 
 
 ```xml
-<Window x:Class="Nieze.WPF.Labs.Lab3.MainWindow"
+<Window x:Class="WPF.Labs.Lab3.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -132,8 +133,8 @@ namespace Nieze.WPF.Labs.Lab3
             firstCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
             circleCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
             secondCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
-         }
-     }
+        }
+    }
 }
 ```
 = Step 7: Create UserViewModel Class =
