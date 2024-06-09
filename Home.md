@@ -63,7 +63,7 @@ Add the main content area with form inputs and a submit button.
 
 == Code ==
 
-xml
+```xml
 Copier le code
 <!-- Main Content Area -->
 <DockPanel Background="Bisque">
@@ -75,6 +75,7 @@ Copier le code
         <Button Grid.Row="3" Grid.Column="1" Margin="5" HorizontalAlignment="Right" Width="100" Click="SubmitButton_Click">Submit</Button>
     </Grid>
 </DockPanel>
+```
 = Step 5: Add Responsive Buttons =
 
 == Description ==
@@ -82,7 +83,7 @@ Add responsive buttons in two sets, aligned horizontally.
 
 == Code ==
 
-xml
+```xml
 Copier le code
 <!-- Grid for Buttons -->
 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch">
@@ -95,6 +96,7 @@ Copier le code
         <!-- Add last three buttons here -->
     </StackPanel>
 </StackPanel>
+```
 = Step 6: Build and Run the Application =
 
 == Description ==
@@ -102,7 +104,7 @@ Build the solution and run the application to view the MainWindow window.
 
 == Code-behind Part ==
 
-csharp
+```csharp
 Copier le code
 using System;
 using System.Windows;
@@ -130,22 +132,13 @@ namespace Nieze.WPF.Labs.Lab3
             animation.Duration = TimeSpan.FromSeconds(1); // Animation duration
 
             // Set the animation to target the Opacity
-
-
-
-continue why you stopped
-ChatGPT
-property of each canvas
 firstCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
 circleCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
 secondCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
 }
 }
 }
-
-csharp
-Copier le code
-
+```
 = Step 7: Create UserViewModel Class =
 
 == Description ==
@@ -195,3 +188,4 @@ public class UserViewModel : INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }
+```
