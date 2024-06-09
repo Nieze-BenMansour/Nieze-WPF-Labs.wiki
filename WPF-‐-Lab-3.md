@@ -35,29 +35,20 @@ Replace the existing XAML code in `MainWindow.xaml` with the following code to c
 ```
 ✅ Please execute the application and observe how the buttons stretch horizontally and are center-aligned within the top DockPanel.
 
-# Step 3: Add Canvas Elements
+# Step 3: Add Copyright 
 
 ## Description
-Add canvas elements to the left side of the window to display shapes.
+Add Copyright elements next to Center-aligned Menu Buttons DockPanel
 
 ### Code 
 
 ```xml
-<!-- Canvas Elements -->
-<StackPanel x:Name="canvasContainer" DockPanel.Dock="Left" Background="Lavender">
-    <!-- First Square Canvas -->
-    <Canvas x:Name="firstCanvas" Width="100" Height="100" Background="Red" Margin="5">
-        <Rectangle Width="100" Height="100" Fill="Blue"/>
-    </Canvas>
-    <!-- Circle Canvas -->
-    <Canvas x:Name="circleCanvas" Width="100" Height="100" Background="Green" Margin="5">
-        <Ellipse Width="100" Height="100" Fill="Yellow"/>
-    </Canvas>
-    <!-- Second Square Canvas -->
-    <Canvas x:Name="secondCanvas" Width="100" Height="100" Background="Orange" Margin="5">
-        <Rectangle Width="100" Height="100" Fill="Purple"/>
-    </Canvas>
-</StackPanel>
+<!-- Copyright -->
+<TextBlock DockPanel.Dock="Bottom" Background="LightYellow" HorizontalAlignment="Left"   Padding="5">
+         <Run Text="Copyright © "/>
+         <Run Text="2024"/>
+         <Run Text=" Your Company Name. All rights reserved."/>
+</TextBlock>
 ```
 # Step 4: Add Main Content Area
 
