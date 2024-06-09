@@ -88,11 +88,45 @@ Add responsive buttons in two sets, aligned horizontally.
 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch">
     <!-- First set of buttons in DockPanel -->
     <DockPanel>
-        <!-- Add first three buttons here -->
+        <!-- Button1 -->
+        <Button 
+            Height="30px"
+            Width="100px"
+            Margin="10,10,10,10"
+            Content="Button1"/>
+        <!-- Button2 -->
+        <Button 
+            Height="30px"
+            Width="100px"
+            Margin="10,10,10,10"
+            Content="Button2"/>
+        <!-- Button3 -->
+        <Button 
+            Height="30px"
+            Width="100px"
+            Margin="10,10,10,10"
+            Content="Button3"/>
     </DockPanel>
     <!-- Second set of buttons in StackPanel -->
     <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
-        <!-- Add last three buttons here -->
+        <!-- Button4 -->
+        <Button 
+            Height="30px"
+            Width="100px"
+            Margin="10,10,10,10"
+            Content="Button4"/>
+        <!-- Button5 -->
+        <Button 
+            Height="30px"
+            Width="100px"
+            Margin="10,10,10,10"
+            Content="Button5"/>
+        <!-- Button6 -->
+        <Button 
+            Height="30px"
+            Width="100px"
+            Margin="10,10,10,10"
+            Content="Button6"/>
     </StackPanel>
 </StackPanel>
 ```
