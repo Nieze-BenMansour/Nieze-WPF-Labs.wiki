@@ -17,7 +17,7 @@ Replace the existing XAML code in `MainWindow.xaml` with the following code to c
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Nieze.WPF.Labs.Lab3"
+        xmlns:local="clr-namespace:WPF.Labs.Lab3"
         mc:Ignorable="d"
         Title="MainWindow" Height="431" Width="625">
     <DockPanel>
