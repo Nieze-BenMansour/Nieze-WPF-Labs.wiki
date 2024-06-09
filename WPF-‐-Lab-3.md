@@ -233,6 +233,11 @@ Add data binding to UserViewModel in the Grid
 
 ### Code 
 
-![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/5759ae7a-9629-45d8-8766-89d5448c5a01)
-
 ![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/5e3717c1-3ace-40dc-99cc-1e1389025277)
+
+# Step 9: DataContext for the form
+
+## Description
+Add data binding to UserViewModel in the Grid   
+
+### Code 
