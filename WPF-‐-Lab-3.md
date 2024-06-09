@@ -52,6 +52,7 @@ Add Copyright elements next to Center-aligned Menu Buttons DockPanel
 ```
 
 ✅ Now it might looks like 
+
 ![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/1a77e3bd-4691-41d1-904a-ec8bd4252631)
 
 # Step 4: Add Main Content Area
