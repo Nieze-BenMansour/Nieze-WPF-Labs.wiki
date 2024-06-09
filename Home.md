@@ -8,7 +8,8 @@
 
 Replace the existing XAML code in `MainWindow.xaml` with the following code to create the basic layout of the window.
 
-## Code
+### Code 
+
 ```xml
 <Window x:Class="Nieze.WPF.Labs.Lab3.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -31,15 +32,14 @@ Replace the existing XAML code in `MainWindow.xaml` with the following code to c
     </DockPanel>
 </Window>
 ```
-= Step 3: Add Canvas Elements =
+# Step 3: Add Canvas Elements
 
-== Description ==
+## Description
 Add canvas elements to the left side of the window to display shapes.
 
-== Code ==
+### Code 
 
 ```xml
-Copier le code
 <!-- Canvas Elements -->
 <StackPanel x:Name="canvasContainer" DockPanel.Dock="Left" Background="Lavender">
     <!-- First Square Canvas -->
@@ -56,15 +56,14 @@ Copier le code
     </Canvas>
 </StackPanel>
 ```
-= Step 4: Add Main Content Area =
+# Step 4: Add Main Content Area =
 
-== Description ==
+##Description
 Add the main content area with form inputs and a submit button.
 
-== Code ==
+### Code 
 
 ```xml
-Copier le code
 <!-- Main Content Area -->
 <DockPanel Background="Bisque">
     <!-- Form Grid with Bindings -->
@@ -81,10 +80,9 @@ Copier le code
 == Description ==
 Add responsive buttons in two sets, aligned horizontally.
 
-== Code ==
+### Code 
 
 ```xml
-Copier le code
 <!-- Grid for Buttons -->
 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch">
     <!-- First set of buttons in DockPanel -->
@@ -97,15 +95,14 @@ Copier le code
     </StackPanel>
 </StackPanel>
 ```
-= Step 6: Build and Run the Application =
+# Step 6: Build and Run the Application 
 
-== Description ==
+## Description
 Build the solution and run the application to view the MainWindow window.
 
-== Code-behind Part ==
+### Code-behind Part 
 
 ```csharp
-Copier le code
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -132,11 +129,11 @@ namespace Nieze.WPF.Labs.Lab3
             animation.Duration = TimeSpan.FromSeconds(1); // Animation duration
 
             // Set the animation to target the Opacity
-firstCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
-circleCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
-secondCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
-}
-}
+            firstCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
+            circleCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
+            secondCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
+         }
+     }
 }
 ```
 = Step 7: Create UserViewModel Class =
