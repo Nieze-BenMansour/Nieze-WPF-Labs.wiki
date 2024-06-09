@@ -57,7 +57,7 @@ Add canvas elements to the left side of the window to display shapes.
     </Canvas>
 </StackPanel>
 ```
-# Step 4: Add Main Content Area =
+# Step 4: Add Main Content Area
 
 ##Description
 Add the main content area with form inputs and a submit button.
@@ -76,9 +76,9 @@ Add the main content area with form inputs and a submit button.
     </Grid>
 </DockPanel>
 ```
-= Step 5: Add Responsive Buttons =
+# Step 5: Add Responsive Buttons
 
-== Description ==
+## Description
 Add responsive buttons in two sets, aligned horizontally.
 
 ### Code 
