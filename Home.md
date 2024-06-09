@@ -1,15 +1,14 @@
-= Step 1: Create a new WPF Project =
+# Step 1: Create a new WPF Project
 
 1. Open Visual Studio.
 2. Create a new WPF App (.NET Core/.NET Framework) project.
 3. Name the project as desired.
 
-= Step 2: Modify MainWindow.xaml =
+# Step 2: Modify MainWindow.xaml
 
-== Description ==
 Replace the existing XAML code in `MainWindow.xaml` with the following code to create the basic layout of the window.
 
-== Code ==
+## Code
 ```xml
 <Window x:Class="Nieze.WPF.Labs.Lab3.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -31,6 +30,7 @@ Replace the existing XAML code in `MainWindow.xaml` with the following code to c
         </DockPanel>
     </DockPanel>
 </Window>
+```xml
 = Step 3: Add Canvas Elements =
 
 == Description ==
