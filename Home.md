@@ -30,7 +30,7 @@ Replace the existing XAML code in `MainWindow.xaml` with the following code to c
         </DockPanel>
     </DockPanel>
 </Window>
-```xml
+```
 = Step 3: Add Canvas Elements =
 
 == Description ==
@@ -38,7 +38,7 @@ Add canvas elements to the left side of the window to display shapes.
 
 == Code ==
 
-xml
+```xml
 Copier le code
 <!-- Canvas Elements -->
 <StackPanel x:Name="canvasContainer" DockPanel.Dock="Left" Background="Lavender">
@@ -55,6 +55,7 @@ Copier le code
         <Rectangle Width="100" Height="100" Fill="Purple"/>
     </Canvas>
 </StackPanel>
+```
 = Step 4: Add Main Content Area =
 
 == Description ==
