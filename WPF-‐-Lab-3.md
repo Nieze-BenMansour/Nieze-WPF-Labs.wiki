@@ -33,8 +33,7 @@ Replace the existing XAML code in `MainWindow.xaml` with the following code to c
     </DockPanel>
 </Window>
 ```
-
-Please execute the application and observe how the buttons stretch horizontally and are center-aligned within the top DockPanel.
+✅ Please execute the application and observe how the buttons stretch horizontally and are center-aligned within the top DockPanel.
 
 # Step 3: Add Canvas Elements
 
