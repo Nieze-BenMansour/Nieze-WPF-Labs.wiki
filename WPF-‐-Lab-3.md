@@ -133,47 +133,47 @@ Create a main DockPanel and add into it a horizontal buttons.
 ![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/d76f69a8-6d97-465f-aff8-0b0bbef65fce)
 
 
-# Step 6: Build and Run the Application 
+# Step 6: Form input with Grid 
 
 ## Description
-Build the solution and run the application to view the MainWindow window.
+Add the Grid that will contains a form, the form will contains two text boxes and a combo box.
 
-### Code-behind Part 
+### Code
 
-```csharp
-using System;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media.Animation;
-
-namespace Nieze.WPF.Labs.Lab3
-{
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
-    {
-        public MainWindow()
-        {
-            InitializeComponent();
-        }
-
-        private void SubmitButton_Click(object sender, RoutedEventArgs e)
-        {
-            // Create a DoubleAnimation to animate the opacity of the canvas elements
-            DoubleAnimation animation = new DoubleAnimation();
-            animation.From = 1.0; // Fully opaque
-            animation.To = 0.0; // Fully transparent
-            animation.Duration = TimeSpan.FromSeconds(1); // Animation duration
-
-            // Set the animation to target the Opacity
-            firstCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
-            circleCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
-            secondCanvas.BeginAnimation(Canvas.OpacityProperty, animation);
-        }
-    }
-}
+```xml
+ <!-- Form Grid with Bindings -->
+ <Grid Background="LightGreen" Margin="10">
+     <Grid.RowDefinitions>
+         <RowDefinition Height="Auto"/>
+         <RowDefinition Height="Auto"/>
+         <RowDefinition Height="Auto"/>
+         <RowDefinition Height="Auto"/>
+     </Grid.RowDefinitions>
+     <Grid.ColumnDefinitions>
+         <ColumnDefinition Width="Auto"/>
+         <ColumnDefinition Width="*"/>
+     </Grid.ColumnDefinitions>
+     <!-- Form Inputs with Bindings -->
+     <TextBlock Grid.Row="0" Grid.Column="0" Margin="5" VerticalAlignment="Center" FontWeight="Bold">Name:</TextBlock>
+     <TextBox Grid.Row="0" Grid.Column="1" Margin="5" />
+     <TextBlock Grid.Row="1" Grid.Column="0" Margin="5" VerticalAlignment="Center" FontWeight="Bold">Age:</TextBlock>
+     <TextBox Grid.Row="1" Grid.Column="1" Margin="5"  />
+     <TextBlock Grid.Row="2" Grid.Column="0" Margin="5" VerticalAlignment="Center" FontWeight="Bold" >Current State:</TextBlock>
+     <ComboBox Grid.Row="2" Grid.Column="1" Margin="5">
+         <ComboBoxItem>State 1</ComboBoxItem>
+         <ComboBoxItem>State 2</ComboBoxItem>
+         <ComboBoxItem>State 3</ComboBoxItem>
+     </ComboBox>
+     <!-- Submit Button -->
+     <Button Grid.Row="3" Grid.Column="1" Margin="5" HorizontalAlignment="Right" Width="100" >Submit</Button>
+ </Grid>
 ```
+
+✅ Now it might looks like 
+
+![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/5a259be0-ea79-4bd8-81b2-8bad52f12be5)
+
+
 # Step 7: Create UserViewModel Class
 
 ## Description
