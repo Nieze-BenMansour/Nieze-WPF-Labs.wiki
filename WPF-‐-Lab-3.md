@@ -182,7 +182,7 @@ Create a `UserViewModel` class to handle data binding
 ### Code 
 
 ```csharp
-namespace Nieze.WPF.Labs.Lab3;
+namespace WPF.Labs.Lab3;
 
 using System.ComponentModel;
 
