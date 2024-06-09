@@ -229,13 +229,16 @@ public class UserViewModel : INotifyPropertyChanged
 # Step 8: DataContext for the form
 
 ## Description
-Add data binding to UserViewModel in the Grid   
+Add data binding to UserViewModel in the Grid.   
 
 ### Code 
+
 Add window resource to reference the UserViewModel:
+
 ![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/7c1c467a-0e30-42f1-b5fb-d81d0e7f68bd)
 
 Add the user propreties binding in the text boxes:
+
 ![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/5e3717c1-3ace-40dc-99cc-1e1389025277)
 
 
