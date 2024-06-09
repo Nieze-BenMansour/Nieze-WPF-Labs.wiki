@@ -226,7 +226,7 @@ public class UserViewModel : INotifyPropertyChanged
 }
 ```
 
-# Step 8: DataContext for the form
+# Step 8: window resource - DataContext for the form
 
 ## Description
 Add data binding to UserViewModel in the Grid.   
@@ -241,5 +241,25 @@ Add the user propreties binding in the text boxes:
 
 ![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/5e3717c1-3ace-40dc-99cc-1e1389025277)
 
+# Step 9: window resource - style for the form inputs
 
+## Description
+Add style for the form inputs via window resources, paste the code below inside the Window.Resources tag.  
 
+### Code 
+
+```xml
+ <!-- Style for Flat TextBox -->
+ <Style x:Key="FlatTextBox" TargetType="TextBox">
+     <Setter Property="BorderThickness" Value="1"/>
+     <Setter Property="BorderBrush" Value="Gray"/>
+     <Setter Property="Padding" Value="5"/>
+     <Setter Property="Margin" Value="5"/>
+ </Style>
+ <Style x:Key="FlatComboBox" TargetType="ComboBox">
+     <Setter Property="BorderThickness" Value="1"/>
+     <Setter Property="BorderBrush" Value="Gray"/>
+     <Setter Property="Padding" Value="5"/>
+     <Setter Property="Margin" Value="5"/>
+ </Style>
+```
