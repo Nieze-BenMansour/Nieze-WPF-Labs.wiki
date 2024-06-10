@@ -320,4 +320,6 @@ Add animation to be applied on the canvas after the button submit click.
 
 ### Code 
 
+In the code-behind of the main window, write the method below:
+
 ![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/b35c35db-ee17-4b7e-9fe4-2af1144e71b9)
