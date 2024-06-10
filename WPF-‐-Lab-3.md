@@ -312,6 +312,7 @@ Add Wrap panel for a responsive vertical menu before the closing of the main Doc
 
 ![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/2bde84d0-70d9-40d9-ae02-be81c03c183e)
 
+✅ Execute the app and try resizing the the window in the horizontal way, you will see the menu of buttons on the right changing positions.
 
 # Step 11: Animation
 
@@ -327,3 +328,5 @@ In the code-behind of the main window, write the method below:
 Now in the submit button tag, add the registration of the click event:
 
 ![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/8540f519-9ad6-46bd-9d9e-e9342955de52)
+
+✅ Now if you press the submit button you will see the animation applied on the canvas in the left.
