@@ -268,3 +268,46 @@ After that we will call the the new style via the x:key in the target ui control
 
 ![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/f35feaa3-0f75-4255-830c-ed0c5e3383f3)
 
+✅ Now it might looks like 
+
+![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/bf64b3b3-ab3c-45d6-9e75-40b145517183)
+
+# Step 10: Wrap panel
+
+## Description
+Add Wrap panel for a responsive vertical menu before the closing of the main DockPanel tag.
+
+### Code 
+```xml
+<!-- Grid for Buttons -->
+<WrapPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+    <Button 
+            Height="30px"
+            Margin="10,10,10,10"
+            Content="Button1"/>
+    <Button 
+            Height="30px"
+            Margin="10,10,10,10"
+            Content="Button2"/>
+    <Button 
+            Height="30px"
+            Margin="10,10,10,10"
+            Content="Button3"/>
+    <Button 
+            Height="30px"
+            Margin="10,10,10,10"
+            Content="Button4"/>
+    <Button 
+            Height="30px"
+            Margin="10,10,10,10"
+            Content="Button5"/>
+    <Button 
+            Height="30px"
+            Margin="10,10,10,10"
+            Content="Button6"/>
+</WrapPanel>
+````
+
+✅ Now it might looks like 
+
+![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/2bde84d0-70d9-40d9-ae02-be81c03c183e)
