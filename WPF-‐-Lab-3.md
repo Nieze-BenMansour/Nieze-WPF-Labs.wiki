@@ -263,3 +263,8 @@ Add style for the form inputs via window resources, paste the code below inside 
      <Setter Property="Margin" Value="5"/>
  </Style>
 ```
+
+After that we will call the the new style via the x:key in the target ui controls:
+
+![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/f35feaa3-0f75-4255-830c-ed0c5e3383f3)
+
