@@ -311,3 +311,13 @@ Add Wrap panel for a responsive vertical menu before the closing of the main Doc
 ✅ Now it might looks like 
 
 ![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/2bde84d0-70d9-40d9-ae02-be81c03c183e)
+
+
+# Step 11: Animation
+
+## Description
+Add animation to be applied on the canvas after the button submit click.
+
+### Code 
+
+![image](https://github.com/Nieze-BenMansour/Nieze-WPF-Labs/assets/155241795/b35c35db-ee17-4b7e-9fe4-2af1144e71b9)
