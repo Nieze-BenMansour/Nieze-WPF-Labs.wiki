@@ -1,0 +1,7 @@
+# MainWindow:
+
+....
+
+# AddProductWindow
+
+....
