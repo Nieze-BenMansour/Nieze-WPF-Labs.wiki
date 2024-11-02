@@ -194,3 +194,93 @@ public class InventoryViewModel : ObservableObject
 - Appelez `LoadProductsAsync` depuis `MainWindow` et vérifiez que l'indicateur de chargement s’affiche pendant la durée de la tâche asynchrone.
 
 --- 
+
+Voici comment ajouter l'utilisation de `ObservableObject` pour simplifier le code et remplacer l'interface `INotifyPropertyChanged`, en utilisant le package `CommunityToolkit.Mvvm`.
+
+---
+
+## Étape finale : Remplacer `INotifyPropertyChanged` par `ObservableObject`
+
+Nous allons utiliser `ObservableObject` du package `CommunityToolkit.Mvvm` pour simplifier le code de `Product`. Cette classe remplace l'interface `INotifyPropertyChanged` en nous permettant de définir des propriétés avec notification de changement de manière beaucoup plus concise.
+
+### 1. Installer le package NuGet CommunityToolkit.Mvvm
+**Instructions** : 
+- Installez le package `CommunityToolkit.Mvvm` via NuGet dans votre projet. Vous pouvez le faire via la Console du Gestionnaire de Packages NuGet en utilisant la commande suivante :
+
+```PowerShell
+Install-Package CommunityToolkit.Mvvm
+```
+
+### 2. Mise à jour de la classe Product avec ObservableObject
+
+**Instructions** :
+1. Importez le namespace `CommunityToolkit.Mvvm.ComponentModel`.
+2. Modifiez `Product` pour qu'elle hérite de `ObservableObject` à la place de l'implémentation manuelle de `INotifyPropertyChanged`.
+3. Remplacez les propriétés en utilisant l'attribut `[ObservableProperty]` pour générer automatiquement le code de notification de changement.
+
+**Nouveau code pour `Product`** :
+
+```csharp
+using CommunityToolkit.Mvvm.ComponentModel;
+
+public class Product : ObservableObject
+{
+    [ObservableProperty]
+    private string name;
+
+    [ObservableProperty]
+    private int quantity;
+
+    [ObservableProperty]
+    private decimal price;
+}
+```
+
+### Explication
+L'attribut `[ObservableProperty]` permet de générer automatiquement la notification de changement de propriété sans avoir à écrire explicitement le code dans `OnPropertyChanged`. Le code est simplifié et plus lisible.
+
+### 3. Mise à jour de InventoryViewModel
+
+`InventoryViewModel` peut également bénéficier de `ObservableObject` pour la propriété `IsLoading`.
+
+**Code mis à jour pour `InventoryViewModel`** :
+
+```csharp
+using CommunityToolkit.Mvvm.ComponentModel;
+using System.Collections.ObjectModel;
+using System.Threading.Tasks;
+
+public class InventoryViewModel : ObservableObject
+{
+    [ObservableProperty]
+    private bool isLoading;
+
+    public ObservableCollection<Product> Products { get; set; } = new ObservableCollection<Product>();
+
+    public void AddProduct(Product product)
+    {
+        Products.Add(product);
+    }
+
+    public void RemoveProduct(Product product)
+    {
+        Products.Remove(product);
+    }
+
+    public async Task LoadProductsAsync()
+    {
+        IsLoading = true;
+        await Task.Delay(2000); // Simule le chargement
+        IsLoading = false;
+    }
+}
+```
+
+### Tests
+
+**Instructions** : 
+- Vérifiez que la mise à jour des propriétés `Name`, `Quantity`, et `Price` de `Product` et la propriété `IsLoading` de `InventoryViewModel` fonctionnent comme prévu dans l’interface. Les propriétés devraient automatiquement notifier les changements.
+
+---
+
+En utilisant `ObservableObject` de `CommunityToolkit.Mvvm`, le code est plus concis et facile à maintenir. Vous n'avez plus besoin d'implémenter manuellement `INotifyPropertyChanged`, ce qui rend la gestion des données dans WPF beaucoup plus propre et rapide.
