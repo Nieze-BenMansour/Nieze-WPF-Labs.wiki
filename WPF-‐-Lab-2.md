@@ -1,6 +1,7 @@
-Bien sûr ! Voici l'intégralité du TP dans un seul bloc Markdown. Vous pouvez copier tout le contenu en une seule fois.
+Bien sûr ! Voici le TP complet sans le formatage Markdown, pour un copier-coller facile.
 
-```markdown
+---
+
 # TP .NET/WPF - Data Binding avec WPF
 
 ## Objectifs
@@ -13,14 +14,12 @@ Bien sûr ! Voici l'intégralité du TP dans un seul bloc Markdown. Vous pouvez 
 ## Étapes du TP
 
 ### 1. Création du projet
-
 **Instructions** : Créez un nouveau projet WPF nommé `InventoryManager`. Organisez le projet avec les dossiers suivants :
 - `Models` : pour les classes de données.
 - `ViewModels` : pour la logique de gestion de données.
 - `Views` : pour les fichiers XAML (interfaces).
 
 ### 2. Configuration de la classe Product avec INotifyPropertyChanged
-
 **Instructions** :
 1. Dans `Models`, créez une classe `Product` avec les propriétés suivantes : `Name`, `Quantity`, et `Price`.
 2. Implémentez l'interface `INotifyPropertyChanged` dans cette classe pour permettre la mise à jour automatique des données dans la vue.
@@ -79,7 +78,6 @@ public class Product : INotifyPropertyChanged
 - Créez une instance de `Product` et modifiez ses propriétés. Vérifiez que le changement est bien détecté par `PropertyChanged` (ajoutez un `Console.WriteLine` dans `OnPropertyChanged` pour le valider).
 
 ### 3. Création de InventoryViewModel avec ObservableCollection
-
 **Instructions** :
 1. Dans `ViewModels`, créez une classe `InventoryViewModel` qui contient une `ObservableCollection<Product>`.
 2. Ajoutez des méthodes pour ajouter, modifier et supprimer des produits.
@@ -123,7 +121,6 @@ public partial class MainWindow : Window
 - Ajoutez un produit à `Products` dans `InventoryViewModel` et vérifiez que l’interface se met à jour automatiquement.
 
 ### 4. Liaison de données avec TwoWay et OneWay
-
 **Instructions** :
 1. Dans `MainWindow.xaml`, créez une interface pour afficher et modifier la liste des produits.
 2. Utilisez `TwoWay` binding pour permettre à l’utilisateur de modifier les informations d’un produit directement depuis l’interface.
@@ -161,7 +158,6 @@ public partial class MainWindow : Window
 - Vérifiez que `TotalInventoryValue` se met à jour automatiquement.
 
 ### 5. Utilisation de TaskNotifier pour la gestion asynchrone
-
 **Instructions** :
 1. Implémentez `TaskNotifier` pour notifier la vue d’une tâche asynchrone, comme le chargement des données.
 2. Ajoutez une propriété `IsLoading` dans `InventoryViewModel` qui utilisera un `TaskNotifier` pour indiquer si les données sont en cours de chargement.
@@ -201,4 +197,4 @@ public class InventoryViewModel : ObservableObject
 **Test** :
 - Appelez `LoadProductsAsync` depuis `MainWindow` et vérifiez que l'indicateur de chargement s’affiche pendant la durée de la tâche asynchrone.
 
-```
+--- 
