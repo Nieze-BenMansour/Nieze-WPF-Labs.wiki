@@ -1,7 +1,3 @@
-Bien sûr ! Voici le TP complet sans le formatage Markdown, pour un copier-coller facile.
-
----
-
 # TP .NET/WPF - Data Binding avec WPF
 
 ## Objectifs
