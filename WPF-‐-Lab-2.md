@@ -193,10 +193,6 @@ public class InventoryViewModel : ObservableObject
 **Test** :
 - Appelez `LoadProductsAsync` depuis `MainWindow` et vérifiez que l'indicateur de chargement s’affiche pendant la durée de la tâche asynchrone.
 
---- 
-
-Voici comment ajouter l'utilisation de `ObservableObject` pour simplifier le code et remplacer l'interface `INotifyPropertyChanged`, en utilisant le package `CommunityToolkit.Mvvm`.
-
 ---
 
 ## Remplacer `INotifyPropertyChanged` par `ObservableObject`
@@ -281,8 +277,7 @@ public class InventoryViewModel : ObservableObject
 **Instructions** : 
 - Vérifiez que la mise à jour des propriétés `Name`, `Quantity`, et `Price` de `Product` et la propriété `IsLoading` de `InventoryViewModel` fonctionnent comme prévu dans l’interface. Les propriétés devraient automatiquement notifier les changements.
 
----
-
+**Explications** : 
 En utilisant `ObservableObject` de `CommunityToolkit.Mvvm`, le code est plus concis et facile à maintenir. Vous n'avez plus besoin d'implémenter manuellement `INotifyPropertyChanged`, ce qui rend la gestion des données dans WPF beaucoup plus propre et rapide.
 
 ---
