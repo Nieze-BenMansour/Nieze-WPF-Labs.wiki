@@ -52,9 +52,6 @@ public class Product
 }
 ```
 
-**Test** :
-- Créez une instance de `Product` et modifiez ses propriétés. Vérifiez que le changement est bien détecté par `PropertyChanged` (ajoutez un `Console.WriteLine` dans `OnPropertyChanged` pour le valider).
-
 ### 3. Création de InventoryViewModel avec ObservableCollection
 **Instructions** :
 1. Dans `ViewModels`, créez une classe `InventoryViewModel` qui contient une `ObservableCollection<Product>`.
