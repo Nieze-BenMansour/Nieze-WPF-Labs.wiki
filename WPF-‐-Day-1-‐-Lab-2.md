@@ -110,7 +110,7 @@ public partial class MainWindow : Window
 ```
 
 **Test** :
-- Ajoutez un produit à `Products` dans `InventoryViewModel` et vérifiez que l’interface se met à jour automatiquement.
+- Lancer l'application et il faut avoir la liste des 3 produits qui s'affiche.
 
 ### 4. Liaison de données avec TwoWay et OneWay
 **Instructions** :
