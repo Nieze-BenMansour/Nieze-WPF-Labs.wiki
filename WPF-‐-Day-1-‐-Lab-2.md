@@ -53,9 +53,8 @@ public class Product
 
 ### 3. Création de InventoryViewModel avec ObservableCollection
 **Instructions** :
-1. Dans `ViewModels`, créez une classe `InventoryViewModel` qui contient une `ObservableCollection<Product>`.
-2. Ajoutez des méthodes pour ajouter, modifier et supprimer des produits.
-3. Configurez `InventoryViewModel` comme `DataContext` dans la vue principale (`MainWindow.xaml.cs`).
+1. Dans `ViewModels`, créez une classe `InventoryViewModel` qui hérite de la classe `ObservableCollection<Product>`.
+2. Configurez `InventoryViewModel` comme `DataContext` dans la vue principale (`MainWindow.xaml.cs`).
 
 **Exemple de Code** :
 
