@@ -199,7 +199,7 @@ Voici comment ajouter l'utilisation de `ObservableObject` pour simplifier le cod
 
 ---
 
-## Étape finale : Remplacer `INotifyPropertyChanged` par `ObservableObject`
+## Remplacer `INotifyPropertyChanged` par `ObservableObject`
 
 Nous allons utiliser `ObservableObject` du package `CommunityToolkit.Mvvm` pour simplifier le code de `Product`. Cette classe remplace l'interface `INotifyPropertyChanged` en nous permettant de définir des propriétés avec notification de changement de manière beaucoup plus concise.
 
@@ -284,3 +284,43 @@ public class InventoryViewModel : ObservableObject
 ---
 
 En utilisant `ObservableObject` de `CommunityToolkit.Mvvm`, le code est plus concis et facile à maintenir. Vous n'avez plus besoin d'implémenter manuellement `INotifyPropertyChanged`, ce qui rend la gestion des données dans WPF beaucoup plus propre et rapide.
+
+---
+
+### DataTemplate pour l’affichage des `Product` dans MainWindow.xaml
+
+Voici comment configurer un `DataTemplate` pour embellir l'affichage des objets `Product` dans un contrôle `ListView`.
+
+Dans le fichier `MainWindow.xaml`, vous pouvez ajouter le `DataTemplate` directement dans la définition du `ListView` pour définir la présentation de chaque élément de la liste.
+
+```xml
+<ListView ItemsSource="{Binding Products}" Margin="10">
+    <ListView.ItemTemplate>
+        <DataTemplate>
+            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="10" Margin="5">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Width="200">
+                        <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16" />
+                        <TextBlock Text="Quantité:" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Quantity}" Margin="0,0,0,5"/>
+                        <TextBlock Text="Prix:" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Price, StringFormat=C}" />
+                    </StackPanel>
+                    <Button Content="Modifier" Margin="10,0,0,0"/>
+                    <Button Content="Supprimer" Margin="10,0,0,0"/>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </ListView.ItemTemplate>
+</ListView>
+```
+
+### Explication des éléments du DataTemplate
+
+- **`Border`** : Ajoute un contour autour de chaque produit avec une couleur de bordure `Gray`, un arrondi léger (`CornerRadius="5"`) et une marge pour espacer les éléments.
+- **`StackPanel (Horizontal)`** : Contient les informations du produit et les boutons dans une seule ligne.
+  - **`StackPanel (Vertical)`** : Organise les informations de chaque produit (`Name`, `Quantity`, `Price`) dans un format vertical et lisible.
+  - **`TextBlock`** : Affiche les propriétés du produit, avec un texte en gras pour le nom du produit et des sous-titres pour la quantité et le prix.
+- **`Button`** : Les boutons « Modifier » et « Supprimer » sont placés à droite pour offrir des actions sur chaque produit.
+
+Ce `DataTemplate` rend l'affichage des produits plus agréable visuellement, en facilitant la lecture et la gestion des informations.
