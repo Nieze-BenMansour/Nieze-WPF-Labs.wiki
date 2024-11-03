@@ -10,7 +10,7 @@
 ## Étapes du TP
 
 ### 1. Création du projet
-**Instructions** : Créez un nouveau projet WPF nommé `InventoryManager`. Organisez le projet avec les dossiers suivants :
+**Instructions** : Créez un nouveau projet WPF nommé `Wpf.Day1.Lab2`. Organisez le projet avec les dossiers suivants :
 - `Models` : pour les classes de données.
 - `ViewModels` : pour la logique de gestion de données.
 - `Views` : pour les fichiers XAML (interfaces).
@@ -83,19 +83,15 @@ public class Product : INotifyPropertyChanged
 
 ```csharp
 using System.Collections.ObjectModel;
+using Wpf.Day1.Lab2.Models;
 
-public class InventoryViewModel
+public class InventoryViewModel : ObservableCollection<Product>
 {
-    public ObservableCollection<Product> Products { get; set; } = new ObservableCollection<Product>();
-
-    public void AddProduct(Product product)
+    public InventoryViewModel()
     {
-        Products.Add(product);
-    }
-
-    public void RemoveProduct(Product product)
-    {
-        Products.Remove(product);
+        Add(new Product { Name = "Produit 1", Price = 150, Quantity = 5 });
+        Add(new Product { Name = "Produit 2", Price = 250, Quantity = 20 });
+        Add(new Product { Name = "Produit 3", Price = 350, Quantity = 35 });
     }
 }
 ```
