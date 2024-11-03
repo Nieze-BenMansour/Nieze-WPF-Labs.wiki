@@ -199,7 +199,7 @@ public class InventoryViewModel : ObservableObject
 
 Nous allons utiliser `ObservableObject` du package `CommunityToolkit.Mvvm` pour simplifier le code de `Product`. Cette classe remplace l'interface `INotifyPropertyChanged` en nous permettant de définir des propriétés avec notification de changement de manière beaucoup plus concise.
 
-### 1. Installer le package NuGet CommunityToolkit.Mvvm
+### 6. Installer le package NuGet CommunityToolkit.Mvvm
 **Instructions** : 
 - Installez le package `CommunityToolkit.Mvvm` via NuGet dans votre projet. Vous pouvez le faire via la Console du Gestionnaire de Packages NuGet en utilisant la commande suivante :
 
@@ -207,7 +207,7 @@ Nous allons utiliser `ObservableObject` du package `CommunityToolkit.Mvvm` pour 
 Install-Package CommunityToolkit.Mvvm
 ```
 
-### 2. Mise à jour de la classe Product avec ObservableObject
+### 7. Mise à jour de la classe Product avec ObservableObject
 
 **Instructions** :
 1. Importez le namespace `CommunityToolkit.Mvvm.ComponentModel`.
@@ -235,7 +235,7 @@ public class Product : ObservableObject
 ### Explication
 L'attribut `[ObservableProperty]` permet de générer automatiquement la notification de changement de propriété sans avoir à écrire explicitement le code dans `OnPropertyChanged`. Le code est simplifié et plus lisible.
 
-### 3. Mise à jour de InventoryViewModel
+### 8. Mise à jour de InventoryViewModel
 
 `InventoryViewModel` peut également bénéficier de `ObservableObject` pour la propriété `IsLoading`.
 
