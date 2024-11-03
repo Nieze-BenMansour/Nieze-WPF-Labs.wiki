@@ -25,7 +25,7 @@
 ```csharp
 using System.ComponentModel;
 
-public class Product : INotifyPropertyChanged
+public class Product
 {
     private string name;
     private int quantity;
@@ -37,7 +37,6 @@ public class Product : INotifyPropertyChanged
         set
         {
             name = value;
-            OnPropertyChanged(nameof(Name));
         }
     }
 
@@ -47,7 +46,6 @@ public class Product : INotifyPropertyChanged
         set
         {
             quantity = value;
-            OnPropertyChanged(nameof(Quantity));
         }
     }
 
@@ -57,15 +55,7 @@ public class Product : INotifyPropertyChanged
         set
         {
             price = value;
-            OnPropertyChanged(nameof(Price));
         }
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-
-    protected void OnPropertyChanged(string propertyName)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }
 ```
