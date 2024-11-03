@@ -282,7 +282,7 @@ En utilisant `ObservableObject` de `CommunityToolkit.Mvvm`, le code est plus con
 
 ---
 
-### DataTemplate pour l’affichage des `Product` dans MainWindow.xaml
+## DataTemplate pour l’affichage des `Product` dans MainWindow.xaml
 
 Voici comment configurer un `DataTemplate` pour embellir l'affichage des objets `Product` dans un contrôle `ListView`.
 
