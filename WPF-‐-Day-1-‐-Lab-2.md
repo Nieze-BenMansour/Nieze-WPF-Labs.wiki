@@ -28,8 +28,8 @@ using System.ComponentModel;
 public class Product
 {
     private string name;
-    private int quantity;
-    private decimal price;
+    // ...
+    // ...
 
     public string Name
     {
@@ -42,20 +42,12 @@ public class Product
 
     public int Quantity
     {
-        get => quantity;
-        set
-        {
-            quantity = value;
-        }
+        // ...
     }
 
     public decimal Price
     {
-        get => price;
-        set
-        {
-            price = value;
-        }
+        // ...
     }
 }
 ```
