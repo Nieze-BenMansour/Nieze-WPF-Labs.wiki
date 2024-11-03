@@ -15,10 +15,9 @@
 - `ViewModels` : pour la logique de gestion de données.
 - `Views` : pour les fichiers XAML (interfaces).
 
-### 2. Configuration de la classe Product avec INotifyPropertyChanged
+### 2. Configuration de la classe Product
 **Instructions** :
-1. Dans `Models`, créez une classe `Product` avec les propriétés suivantes : `Name`, `Quantity`, et `Price`.
-2. Implémentez l'interface `INotifyPropertyChanged` dans cette classe pour permettre la mise à jour automatique des données dans la vue.
+Dans `Models`, créez une classe `Product` avec les propriétés suivantes : `Name`, `Quantity`, et `Price`.
 
 **Exemple de Code** :
 
