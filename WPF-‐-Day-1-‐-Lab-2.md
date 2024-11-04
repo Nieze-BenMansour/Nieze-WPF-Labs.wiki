@@ -126,47 +126,185 @@ public partial class MainWindow : Window
 **Test** :
 - Lancer l'application et il faut avoir la liste des 3 produits qui s'affiche.
 
-### 5. Utilisation de TaskNotifier pour la gestion asynchrone
-**Instructions** :
-1. Implémentez `TaskNotifier` pour notifier la vue d’une tâche asynchrone, comme le chargement des données.
-2. Ajoutez une propriété `IsLoading` dans `InventoryViewModel` qui utilisera un `TaskNotifier` pour indiquer si les données sont en cours de chargement.
-3. Configurez le binding pour afficher un indicateur de chargement lorsque `IsLoading` est actif.
+D'accord, dans ce cas, nous allons mettre en place le `TwoWay` data binding sans utiliser `ICommand`. Le but est d'ajouter un produit en mettant directement à jour la collection `Products` via la liaison entre les contrôles de l’interface utilisateur et le `ViewModel`.
 
-**Exemple de Code** :
+Voici comment structurer cette tâche avec un `TwoWay` binding, permettant de lier les contrôles de saisie directement aux propriétés d’un nouvel objet `Product`. 
 
-```csharp
-public class InventoryViewModel : ObservableObject
-{
-    private bool isLoading;
-    public bool IsLoading
-    {
-        get => isLoading;
-        set
-        {
-            isLoading = value;
-            OnPropertyChanged(nameof(IsLoading));
-        }
-    }
+### Nouvelle Tâche : Implémentation de `INotifyPropertyChanged` avec `TwoWay` Data Binding
 
-    public async Task LoadProductsAsync()
-    {
-        IsLoading = true;
-        await Task.Delay(2000); // Simule le chargement
-        IsLoading = false;
-    }
-}
-```
+#### Objectifs de la Tâche
+- Permettre la création d'un nouveau produit via des contrôles de saisie liés en `TwoWay` data binding.
+- Utiliser `ObservableCollection<Product>` pour gérer dynamiquement la liste des produits et observer les modifications en temps réel.
 
-**Exemple de XAML pour l'indicateur de chargement** :
+#### Étapes
 
-```xml
-<ProgressBar IsIndeterminate="True" Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}" />
-```
+1. **Mise en Place de la Classe `Product` avec `INotifyPropertyChanged`**
 
-**Test** :
-- Appelez `LoadProductsAsync` depuis `MainWindow` et vérifiez que l'indicateur de chargement s’affiche pendant la durée de la tâche asynchrone.
+   Implémentons `INotifyPropertyChanged` dans `Product` pour que toute modification d’une propriété soit notifiée automatiquement, et que l'interface soit actualisée en conséquence.
+
+   ```csharp
+   using System.ComponentModel;
+   using System.Runtime.CompilerServices;
+
+   namespace Wpf.Day1.Lab2.Models
+   {
+       public class Product : INotifyPropertyChanged
+       {
+           private string name;
+           private int quantity;
+           private decimal price;
+
+           public string Name
+           {
+               get => name;
+               set
+               {
+                   if (name != value)
+                   {
+                       name = value;
+                       OnPropertyChanged();
+                   }
+               }
+           }
+
+           public int Quantity
+           {
+               get => quantity;
+               set
+               {
+                   if (quantity != value)
+                   {
+                       quantity = value;
+                       OnPropertyChanged();
+                   }
+               }
+           }
+
+           public decimal Price
+           {
+               get => price;
+               set
+               {
+                   if (price != value)
+                   {
+                       price = value;
+                       OnPropertyChanged();
+                   }
+               }
+           }
+
+           public event PropertyChangedEventHandler PropertyChanged;
+           protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+           {
+               PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+           }
+       }
+   }
+   ```
+
+2. **Mise à Jour du `InventoryViewModel`**
+
+   Ajoutons une propriété `NewProduct` dans `InventoryViewModel` pour permettre le binding des champs de saisie à un nouveau produit. Nous utiliserons `ObservableCollection<Product>` pour la collection de produits existants.
+
+   ```csharp
+   using System.Collections.ObjectModel;
+   using Wpf.Day1.Lab2.Models;
+
+   namespace Wpf.Day1.Lab2.ViewModels
+   {
+       public class InventoryViewModel
+       {
+           public ObservableCollection<Product> Products { get; set; }
+           public Product NewProduct { get; set; }
+
+           public InventoryViewModel()
+           {
+               Products = new ObservableCollection<Product>
+               {
+                   new Product { Name = "Produit 1", Price = 150, Quantity = 5 },
+                   new Product { Name = "Produit 2", Price = 250, Quantity = 20 },
+                   new Product { Name = "Produit 3", Price = 350, Quantity = 35 }
+               };
+               NewProduct = new Product(); // Produit temporaire pour le binding des champs de saisie
+           }
+
+           public void AddNewProduct()
+           {
+               Products.Add(new Product
+               {
+                   Name = NewProduct.Name,
+                   Quantity = NewProduct.Quantity,
+                   Price = NewProduct.Price
+               });
+
+               // Réinitialisation de NewProduct pour la prochaine entrée
+               NewProduct = new Product();
+           }
+       }
+   }
+   ```
+
+3. **Conception de l'Interface Utilisateur avec `TwoWay` Binding**
+
+   Dans `MainWindow.xaml`, configurons des champs de saisie pour ajouter un produit, liés en `TwoWay` data binding à `NewProduct`. Un bouton permettra de déclencher l'ajout du produit dans la collection.
+
+   ```xml
+   <Window x:Class="Wpf.Day1.Lab2.MainWindow"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+           Title="Inventory Management" Height="400" Width="600">
+       <Grid Margin="10">
+           <StackPanel>
+               <!-- Liste des produits -->
+               <ListView ItemsSource="{Binding Products}">
+                   <ListView.View>
+                       <GridView>
+                           <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" />
+                           <GridViewColumn Header="Quantity" DisplayMemberBinding="{Binding Quantity}" />
+                           <GridViewColumn Header="Price" DisplayMemberBinding="{Binding Price}" />
+                       </GridView>
+                   </ListView.View>
+               </ListView>
+
+               <!-- Formulaire d'ajout de produit -->
+               <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                   <TextBox Width="120" Text="{Binding NewProduct.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Name" />
+                   <TextBox Width="80" Text="{Binding NewProduct.Quantity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Quantity" />
+                   <TextBox Width="80" Text="{Binding NewProduct.Price, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Price" />
+                   <Button Content="Add Product" Click="AddProduct_Click" />
+               </StackPanel>
+           </StackPanel>
+       </Grid>
+   </Window>
+   ```
+
+4. **Gestion du Click pour Ajouter un Produit**
+
+   Dans `MainWindow.xaml.cs`, nous ajoutons le code pour gérer l’événement `Click` du bouton "Add Product". Cela va appeler la méthode `AddNewProduct` de `InventoryViewModel`.
+
+   ```csharp
+   public partial class MainWindow : Window
+   {
+       public InventoryViewModel ViewModel { get; set; }
+
+       public MainWindow()
+       {
+           InitializeComponent();
+           ViewModel = new InventoryViewModel();
+           DataContext = ViewModel;
+       }
+
+       private void AddProduct_Click(object sender, RoutedEventArgs e)
+       {
+           ViewModel.AddNewProduct();
+       }
+   }
+   ```
 
 ---
+
+### Test
+Lancez l'application et rajouter un nouveau produit.
 
 ## Remplacer `INotifyPropertyChanged` par `ObservableObject`
 
