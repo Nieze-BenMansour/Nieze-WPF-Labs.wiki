@@ -355,21 +355,7 @@ Install-Package CommunityToolkit.Mvvm
 
 **Nouveau code pour `Product`** :
 
-```csharp
-using CommunityToolkit.Mvvm.ComponentModel;
-
-public partial class Product : ObservableObject
-{
-    [ObservableProperty]
-    private string name;
-
-    [ObservableProperty]
-    private int quantity;
-
-    [ObservableProperty]
-    private decimal price;
-}
-```
+![image](https://github.com/user-attachments/assets/67e8ae64-c9e0-41cc-9a46-1dc62c98284d)
 
 ### Explication
 L'attribut `[ObservableProperty]` permet de générer automatiquement la notification de changement de propriété sans avoir à écrire explicitement le code dans `OnPropertyChanged`. Le code est simplifié et plus lisible.
