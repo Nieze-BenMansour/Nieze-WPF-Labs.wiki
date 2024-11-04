@@ -42,16 +42,8 @@ Dans `Models`, créez une classe `Product` avec les propriétés suivantes : `Na
 
 **Exemple de CSharp** 
 
-```csharp
-public partial class MainWindow : Window
-{
-    public MainWindow()
-    {
-        InitializeComponent();
-        DataContext = new InventoryViewModel();
-    }
-}
-```
+![image](https://github.com/user-attachments/assets/6b1420a5-e1ba-46ce-a05b-92e9711043a2)
+
 2. Dans `MainWindow.xaml`, créez une interface pour afficher et modifier la liste des produits.
 
 **Exemple de XAML** :
