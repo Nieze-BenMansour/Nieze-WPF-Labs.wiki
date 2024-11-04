@@ -126,11 +126,7 @@ public partial class MainWindow : Window
 **Test** :
 - Lancer l'application et il faut avoir la liste des 3 produits qui s'affiche.
 
-D'accord, dans ce cas, nous allons mettre en place le `TwoWay` data binding sans utiliser `ICommand`. Le but est d'ajouter un produit en mettant directement à jour la collection `Products` via la liaison entre les contrôles de l’interface utilisateur et le `ViewModel`.
-
-Voici comment structurer cette tâche avec un `TwoWay` binding, permettant de lier les contrôles de saisie directement aux propriétés d’un nouvel objet `Product`. 
-
-### Nouvelle Tâche : Implémentation de `INotifyPropertyChanged` avec `TwoWay` Data Binding
+### 5. Implémentation de `INotifyPropertyChanged` avec `TwoWay` Data Binding
 
 #### Objectifs de la Tâche
 - Permettre la création d'un nouveau produit via des contrôles de saisie liés en `TwoWay` data binding.
@@ -206,99 +202,134 @@ Voici comment structurer cette tâche avec un `TwoWay` binding, permettant de li
 
    Ajoutons une propriété `NewProduct` dans `InventoryViewModel` pour permettre le binding des champs de saisie à un nouveau produit. Nous utiliserons `ObservableCollection<Product>` pour la collection de produits existants.
 
-   ```csharp
-   using System.Collections.ObjectModel;
-   using Wpf.Day1.Lab2.Models;
+```csharp
+namespace Wpf.Day1.Lab2.ViewModels;
 
-   namespace Wpf.Day1.Lab2.ViewModels
-   {
-       public class InventoryViewModel
-       {
-           public ObservableCollection<Product> Products { get; set; }
-           public Product NewProduct { get; set; }
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using Wpf.Day1.Lab2.Models;
 
-           public InventoryViewModel()
-           {
-               Products = new ObservableCollection<Product>
-               {
-                   new Product { Name = "Produit 1", Price = 150, Quantity = 5 },
-                   new Product { Name = "Produit 2", Price = 250, Quantity = 20 },
-                   new Product { Name = "Produit 3", Price = 350, Quantity = 35 }
-               };
-               NewProduct = new Product(); // Produit temporaire pour le binding des champs de saisie
-           }
+public class InventoryViewModel : ObservableCollection<Product>, INotifyPropertyChanged
+{
+    private Product newProduct;
 
-           public void AddNewProduct()
-           {
-               Products.Add(new Product
-               {
-                   Name = NewProduct.Name,
-                   Quantity = NewProduct.Quantity,
-                   Price = NewProduct.Price
-               });
+    public Product NewProduct
+    {
+        get => newProduct;
+        set
+        {
+            if (newProduct != value)
+            {
+                newProduct = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
-               // Réinitialisation de NewProduct pour la prochaine entrée
-               NewProduct = new Product();
-           }
-       }
-   }
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    public InventoryViewModel()
+    {
+        Add(new Product { Name = "Produit 1", Price = 150, Quantity = 5 });
+        Add(new Product { Name = "Produit 2", Price = 250, Quantity = 20 });
+        Add(new Product { Name = "Produit 3", Price = 350, Quantity = 35 });
+    }
+
+    public void AddNewProduct()
+    {
+        Add(new Product
+        {
+            Name = NewProduct.Name,
+            Quantity = NewProduct.Quantity,
+            Price = NewProduct.Price
+        });
+
+        // Réinitialisation de NewProduct pour la prochaine entrée
+        NewProduct = new Product();
+    }
+}
+
    ```
 
 3. **Conception de l'Interface Utilisateur avec `TwoWay` Binding**
 
    Dans `MainWindow.xaml`, configurons des champs de saisie pour ajouter un produit, liés en `TwoWay` data binding à `NewProduct`. Un bouton permettra de déclencher l'ajout du produit dans la collection.
 
-   ```xml
-   <Window x:Class="Wpf.Day1.Lab2.MainWindow"
-           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-           Title="Inventory Management" Height="400" Width="600">
-       <Grid Margin="10">
-           <StackPanel>
-               <!-- Liste des produits -->
-               <ListView ItemsSource="{Binding Products}">
-                   <ListView.View>
-                       <GridView>
-                           <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" />
-                           <GridViewColumn Header="Quantity" DisplayMemberBinding="{Binding Quantity}" />
-                           <GridViewColumn Header="Price" DisplayMemberBinding="{Binding Price}" />
-                       </GridView>
-                   </ListView.View>
-               </ListView>
+```xml
+<Window x:Class="Wpf.Day1.Lab2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Wpf.Day1.Lab2"
+        xmlns:localvm="clr-namespace:Wpf.Day1.Lab2.ViewModels"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="400" Width="525">
+    <Grid>
+        <ListView x:Name="ProductListView">
+            <ListView.ItemsSource>
+                <localvm:InventoryViewModel/>
+            </ListView.ItemsSource>
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" />
+                    <GridViewColumn Header="Quantity" DisplayMemberBinding="{Binding Quantity}" />
+                    <GridViewColumn Header="Price" DisplayMemberBinding="{Binding Price}" />
 
-               <!-- Formulaire d'ajout de produit -->
-               <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                   <TextBox Width="120" Text="{Binding NewProduct.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Name" />
-                   <TextBox Width="80" Text="{Binding NewProduct.Quantity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Quantity" />
-                   <TextBox Width="80" Text="{Binding NewProduct.Price, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Price" />
-                   <Button Content="Add Product" Click="AddProduct_Click" />
-               </StackPanel>
-           </StackPanel>
-       </Grid>
-   </Window>
-   ```
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!-- Formulaire d'ajout de produit -->
+        <StackPanel Orientation="Horizontal" Margin="0,308,0,0">
+            <TextBox Width="120" Text="{Binding Path= NewProduct.Name, Mode=TwoWay}"  />
+            <TextBox Width="80" Text="{Binding Path= NewProduct.Quantity, Mode=TwoWay}"  />
+            <TextBox Width="80" Text="{Binding Path= NewProduct.Price, Mode=TwoWay}"  />
+            <Button Content="Add Product" Click="AddProduct_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
+```
 
 4. **Gestion du Click pour Ajouter un Produit**
 
    Dans `MainWindow.xaml.cs`, nous ajoutons le code pour gérer l’événement `Click` du bouton "Add Product". Cela va appeler la méthode `AddNewProduct` de `InventoryViewModel`.
 
    ```csharp
-   public partial class MainWindow : Window
-   {
-       public InventoryViewModel ViewModel { get; set; }
+   using System.Windows;
+using Wpf.Day1.Lab2.Models;
+using Wpf.Day1.Lab2.ViewModels;
 
-       public MainWindow()
-       {
-           InitializeComponent();
-           ViewModel = new InventoryViewModel();
-           DataContext = ViewModel;
-       }
+namespace Wpf.Day1.Lab2
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        public InventoryViewModel ViewModel { get; set; }
 
-       private void AddProduct_Click(object sender, RoutedEventArgs e)
-       {
-           ViewModel.AddNewProduct();
-       }
-   }
+        public MainWindow()
+        {
+            InitializeComponent();
+            ViewModel = new InventoryViewModel();
+            ViewModel.NewProduct = new Product();
+            DataContext = ViewModel;
+        }
+
+        private void AddProduct_Click(object sender, RoutedEventArgs e)
+        {
+            ViewModel.AddNewProduct();
+            ProductListView.ItemsSource = ViewModel;
+        }
+    }
+}
    ```
 
 ---
