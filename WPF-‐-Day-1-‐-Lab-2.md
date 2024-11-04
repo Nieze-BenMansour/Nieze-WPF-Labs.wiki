@@ -376,7 +376,9 @@ L'attribut `[ObservableProperty]` permet de générer automatiquement la notific
 
 Pour intégrer `TaskNotifier` pour la gestion d'une barre de progression dans votre projet WPF, nous allons ajouter un mécanisme permettant de notifier l'interface utilisateur de l'état d'une tâche asynchrone, ce qui permettra de mettre à jour une barre de progression. Voici comment procéder : 
 
-## 8. Mise à jour de `InventoryViewModel` pour rajouter l'utilisation du `TaskNotifier`
+## Utilisation du `TaskNotifier` pour les tâches asychrones
+
+### 8. Mise à jour de `InventoryViewModel` pour rajouter l'utilisation du `TaskNotifier`
 
 Nous allons modifier la classe `InventoryViewModel` pour inclure un `TaskNotifier` qui gère la progression d'une tâche. Cela nécessitera de définir une propriété pour le `TaskNotifier` et d'implémenter la méthode qui simule une tâche asynchrone.
 
@@ -446,7 +448,7 @@ namespace Wpf.Day1.Lab2.ViewModels
 }
 ```
 
-### 3. Mise à jour de `MainWindow.xaml`
+### 9. Mise à jour de `MainWindow.xaml`, ajout de `ProgressBar`
 
 Ajoutons une barre de progression dans l'interface utilisateur pour afficher l'état de la tâche. Cela se fera dans `MainWindow.xaml`.
 
