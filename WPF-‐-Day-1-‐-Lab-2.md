@@ -358,7 +358,7 @@ Install-Package CommunityToolkit.Mvvm
 ```csharp
 using CommunityToolkit.Mvvm.ComponentModel;
 
-public class Product : ObservableObject
+public partial class Product : ObservableObject
 {
     [ObservableProperty]
     private string name;
