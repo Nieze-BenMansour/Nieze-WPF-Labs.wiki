@@ -467,14 +467,7 @@ Voici la tâche mise à jour pour votre projet WPF, intégrant les derniers ajus
 
    - **Fichier** : `MainWindow.xaml.cs`
 
-   ```csharp
-   private void ShowProductList_Click(object sender, RoutedEventArgs e)
-   {
-       var productListWindow = new ProductListWindow();
-       productListWindow.DataContext = ProductListView.ItemsSource; // Lier la source de données
-       productListWindow.Show();
-   }
-   ```
+ ![image](https://github.com/user-attachments/assets/d1537587-c439-4838-b497-ff8ba69d87c9)
 
 ### Résumé des modifications :
 - Création d'une nouvelle fenêtre pour afficher la liste des produits en utilisant un `DataTemplate`.
