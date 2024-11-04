@@ -1,7 +1,3 @@
-Voici la traduction du lab/TP en français :
-
----
-
 # Étape 1 : Créer un nouveau projet WPF
 
 1. Ouvrez Visual Studio.
@@ -212,7 +208,3 @@ public class UserViewModel : INotifyPropertyChanged
 
 ## Description
 Ajoutez une liaison de données à `UserViewModel` dans la grille.
-
----
-
-Les étapes restantes continuent de manière similaire pour appliquer les styles et l'animation, en suivant le format fourni.
