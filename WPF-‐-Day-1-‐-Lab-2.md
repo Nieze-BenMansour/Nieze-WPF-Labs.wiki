@@ -1,4 +1,4 @@
-# TP .NET/WPF - Data Binding avec WPF
+# TP Data Binding avec WPF
 
 ## Objectifs
 - Apprendre à implémenter différents modes de *data binding* en WPF.
