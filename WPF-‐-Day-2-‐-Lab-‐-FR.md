@@ -259,17 +259,11 @@ Ajoutez un style pour les entrées du formulaire via les ressources de la fenêt
 
 Ensuite, appliquez le style en utilisant la clé `x:Key` dans les contrôles de l'interface utilisateur :
 
-```xml
-<TextBox Grid.Row="0" Grid.Column="1" Margin="5" Style="{StaticResource FlatTextBox}" Text="{Binding Name}"/>
-<TextBox Grid.Row="1" Grid.Column="1" Margin="5" Style="{StaticResource FlatTextBox}" Text="{Binding Age}"/>
-<ComboBox Grid.Row="2" Grid.Column="1" Margin="5" Style="{StaticResource FlatComboBox}">
-    <ComboBoxItem>État 1</ComboBoxItem>
-    <ComboBoxItem>État 2</ComboBoxItem>
-    <ComboBoxItem>État 3</ComboBoxItem>
-</ComboBox>
-```
+![image](https://github.com/user-attachments/assets/61357e98-085a-47a3-88d8-594d6d958976)
 
 ✅ Cela devrait maintenant ressembler à l’image fournie.
+
+![image](https://github.com/user-attachments/assets/18a5728b-ecee-411f-9c28-a9d7dbac78c2)
 
 ---
 
@@ -293,6 +287,9 @@ Ajoutez un `WrapPanel` pour un menu vertical réactif avant la balise de fermetu
 ```
 
 ✅ Exécutez l'application et essayez de redimensionner la fenêtre horizontalement pour voir le menu de boutons changer de position en fonction de la taille de la fenêtre.
+
+![image](https://github.com/user-attachments/assets/7c4995d7-6691-4a29-a317-38f247213b71)
+
 
 ---
 
