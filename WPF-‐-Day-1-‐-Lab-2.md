@@ -31,20 +31,8 @@ Dans `Models`, créez une classe `Product` avec les propriétés suivantes : `Na
 
 **Exemple de Code** :
 
-```csharp
-using System.Collections.ObjectModel;
-using Wpf.Day1.Lab2.Models;
+![image](https://github.com/user-attachments/assets/df6914f8-7a40-48ab-8b70-32b39071a1cc)
 
-public class InventoryViewModel : ObservableCollection<Product>
-{
-    public InventoryViewModel()
-    {
-        Add(new Product { Name = "Produit 1", Price = 150, Quantity = 5 });
-        Add(new Product { Name = "Produit 2", Price = 250, Quantity = 20 });
-        Add(new Product { Name = "Produit 3", Price = 350, Quantity = 35 });
-    }
-}
-```
 
 ### 4. Liaison de données avec DataContext
 
