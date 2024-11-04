@@ -301,8 +301,8 @@ public class InventoryViewModel : ObservableCollection<Product>, INotifyProperty
 
    Dans `MainWindow.xaml.cs`, nous ajoutons le code pour gérer l’événement `Click` du bouton "Add Product". Cela va appeler la méthode `AddNewProduct` de `InventoryViewModel`.
 
-   ```csharp
-   using System.Windows;
+```csharp
+using System.Windows;
 using Wpf.Day1.Lab2.Models;
 using Wpf.Day1.Lab2.ViewModels;
 
@@ -330,7 +330,7 @@ namespace Wpf.Day1.Lab2
         }
     }
 }
-   ```
+```
 
 ---
 
