@@ -419,23 +419,9 @@ Voici la tâche mise à jour pour votre projet WPF, intégrant les derniers ajus
    </Window>
    ```
 
-2. **Modifier `InventoryViewModel` pour ajouter une propriété `Total`.**
+2. **Modifier `Product` pour ajouter une propriété `Total`.**
 
-   Vous devez ajouter une propriété `Total` qui calcule le total (Quantité * Prix) des produits dans votre `Product` model ou dans le `InventoryViewModel`.
-
-   - **Modification dans le modèle `Product.cs`** :
-
-   ```csharp
-   public class Product
-   {
-       public string Name { get; set; }
-       public int Quantity { get; set; }
-       public decimal Price { get; set; }
-
-       // Propriété pour le total
-       public decimal Total => Quantity * Price;
-   }
-   ```
+   Vous devez ajouter une propriété `Total` qui calcule le total (Quantité * Prix) des produits dans votre `Product` model ou dans la classe `Product`.
 
 3. **Modifier `MainWindow.xaml` pour inclure un bouton qui ouvre `ProductListWindow`.**
 
