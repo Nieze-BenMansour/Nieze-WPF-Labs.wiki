@@ -225,18 +225,7 @@ Ajoutez une ressource de fenêtre pour référencer le `UserViewModel` :
 
 Ensuite, définissez le contexte de données pour la grille afin d'utiliser les propriétés du `UserViewModel` comme source de données pour les éléments du formulaire :
 
-```xml
-<Grid DataContext="{StaticResource UserViewModelInstance}">
-    <!-- éléments de formulaire ici -->
-</Grid>
-```
-
-Ajoutez la liaison (`binding`) pour les propriétés `Name` et `Age` dans les champs de texte :
-
-```xml
-<TextBox Grid.Row="0" Grid.Column="1" Margin="5" Text="{Binding Name}"/>
-<TextBox Grid.Row="1" Grid.Column="1" Margin="5" Text="{Binding Age}"/>
-```
+![image](https://github.com/user-attachments/assets/365b6422-e2bb-4a69-a1eb-8165dbdc32c4)
 
 Votre formulaire est maintenant connecté aux propriétés `Name` et `Age` du `UserViewModel`.
 
