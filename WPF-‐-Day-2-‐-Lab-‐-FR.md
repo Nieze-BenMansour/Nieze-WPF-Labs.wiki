@@ -11,28 +11,7 @@ Remplacez le code XAML existant dans `MainWindow.xaml` par le code suivant pour 
 
 ### Code
 
-```xml
-<Window x:Class="WPF.Labs.Lab3.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:WPF.Labs.Lab3"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="431" Width="625">
-    <DockPanel>
-        <!-- Boutons de menu alignés au centre -->
-        <DockPanel DockPanel.Dock="Top" Background="LightBlue">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button Content="Accueil" Margin="5" Padding="10"/>
-                <Button Content="Profil" Margin="5" Padding="10"/>
-                <Button Content="Paramètres" Margin="5" Padding="10"/>
-                <Button Content="Aide" Margin="5" Padding="10"/>
-            </StackPanel>
-        </DockPanel>
-    </DockPanel>
-</Window>
-```
+![image](https://github.com/user-attachments/assets/15278530-0777-4459-8166-16bf40aef01a)
 
 ✅ Exécutez l'application et observez comment les boutons s'étendent horizontalement et sont alignés au centre dans le DockPanel supérieur.
 
