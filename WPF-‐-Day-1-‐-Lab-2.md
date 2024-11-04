@@ -86,9 +86,6 @@ public partial class MainWindow : Window
 }
 ```
 
-**Test** :
-- Lancer l'application et il faut avoir la liste des 3 produits qui s'affiche.
-
 ### 4. Liaison de données avec TwoWay et OneWay
 **Instructions** :
 1. Dans `MainWindow.xaml`, créez une interface pour afficher et modifier la liste des produits.
@@ -98,33 +95,36 @@ public partial class MainWindow : Window
 **Exemple de XAML** :
 
 ```xml
-<Window x:Class="InventoryManager.MainWindow"
+<Window x:Class="Wpf.Day1.Lab2.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Inventory Manager" Height="350" Width="525">
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Wpf.Day1.Lab2"
+        xmlns:localvm="clr-namespace:Wpf.Day1.Lab2.ViewModels"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="350" Width="525">
     <Grid>
-        <ListView ItemsSource="{Binding Products}">
+        <ListView>
+            <ListView.ItemsSource>
+                <localvm:InventoryViewModel/>
+            </ListView.ItemsSource>
             <ListView.View>
                 <GridView>
                     <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" />
-                    <GridViewColumn Header="Quantity" DisplayMemberBinding="{Binding Quantity}" />
-                    <GridViewColumn Header="Price" DisplayMemberBinding="{Binding Price}" />
+                    <!-- ... Quantity ... -->
+                    <!-- ... Price ... -->
                 </GridView>
             </ListView.View>
         </ListView>
 
-        <TextBox Text="{Binding SelectedProduct.Name, Mode=TwoWay}" />
-        <TextBox Text="{Binding SelectedProduct.Quantity, Mode=TwoWay}" />
-        <TextBox Text="{Binding SelectedProduct.Price, Mode=TwoWay}" />
-        
-        <TextBlock Text="{Binding TotalInventoryValue, Mode=OneWay}" />
     </Grid>
 </Window>
+
 ```
 
 **Test** :
-- Essayez de modifier les valeurs dans les champs `TextBox` et vérifiez que la collection `Products` est mise à jour.
-- Vérifiez que `TotalInventoryValue` se met à jour automatiquement.
+- Lancer l'application et il faut avoir la liste des 3 produits qui s'affiche.
 
 ### 5. Utilisation de TaskNotifier pour la gestion asynchrone
 **Instructions** :
