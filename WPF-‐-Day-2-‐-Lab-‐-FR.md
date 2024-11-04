@@ -311,3 +311,192 @@ Dans la balise du bouton de soumission, enregistrez l'événement `Click` pour l
 ```
 
 ✅ Maintenant, en appuyant sur le bouton "Soumettre", vous verrez l'animation appliquée au `Canvas` sur la gauche.
+
+Voici la partie 2 du TP, axée sur la gestion des **styles** et des **ressources** dans WPF. Cette section vous guidera sur la création et l'application de styles et de ressources à l’échelle globale ainsi que spécifiquement pour certaines fenêtres. Cela permet une cohérence dans l’apparence de l’application tout en facilitant la gestion centralisée des éléments visuels.
+
+---
+
+# Partie 2 : Styles et Ressources dans WPF
+
+Dans cette partie, nous allons apprendre à gérer les styles et les ressources dans une application WPF en trois étapes :
+
+1. **Définir des styles globaux** pour l’application.
+2. **Créer des styles spécifiques à une fenêtre.**
+3. **Gérer les ressources globales** et locales (pour chaque fenêtre).
+
+---
+
+## Étape 1 : Styles Globaux de l'Application
+
+Les styles globaux permettent d'uniformiser l’apparence des contrôles dans toute l'application. Par exemple, un bouton peut avoir la même couleur et la même taille de police sur toutes les fenêtres.
+
+1. **Créer un dictionnaire de ressources** :
+   - Dans le dossier `Resources` de votre projet (si le dossier n'existe pas, créez-le), ajoutez un nouveau fichier (de type `ResourceDictionary`) appelé `Styles.xaml`.
+   
+2. **Définir des styles globaux** dans `Styles.xaml` :
+   - Dans ce fichier, nous allons définir des styles réutilisables pour les `Button`, `TextBox` et `ComboBox`.
+
+   ```xml
+   <!-- Styles.xaml -->
+   <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+       <!-- Style global pour les boutons -->
+       <Style TargetType="Button">
+           <Setter Property="Background" Value="#4CAF50"/>
+           <Setter Property="Foreground" Value="White"/>
+           <Setter Property="FontSize" Value="14"/>
+           <Setter Property="Padding" Value="10,5"/>
+           <Setter Property="Margin" Value="5"/>
+           <Setter Property="BorderBrush" Value="DarkGreen"/>
+           <Setter Property="BorderThickness" Value="1"/>
+       </Style>
+       
+       <!-- Style global pour les TextBox -->
+       <Style TargetType="TextBox">
+           <Setter Property="BorderBrush" Value="#9E9E9E"/>
+           <Setter Property="BorderThickness" Value="1"/>
+           <Setter Property="FontSize" Value="14"/>
+           <Setter Property="Padding" Value="5"/>
+           <Setter Property="Margin" Value="5"/>
+       </Style>
+       
+       <!-- Style global pour les ComboBox -->
+       <Style TargetType="ComboBox">
+           <Setter Property="BorderBrush" Value="#9E9E9E"/>
+           <Setter Property="FontSize" Value="14"/>
+           <Setter Property="Padding" Value="5"/>
+           <Setter Property="Margin" Value="5"/>
+       </Style>
+   </ResourceDictionary>
+   ```
+
+3. **Intégrer le dictionnaire de ressources** dans `App.xaml` :
+   - Ouvrez `App.xaml` et ajoutez une référence à `Styles.xaml` pour rendre les styles globaux disponibles dans toute l'application.
+
+   ```xml
+   <Application.Resources>
+       <ResourceDictionary>
+           <ResourceDictionary.MergedDictionaries>
+               <ResourceDictionary Source="Resources/Styles.xaml"/>
+           </ResourceDictionary.MergedDictionaries>
+       </ResourceDictionary>
+   </Application.Resources>
+   ```
+
+✅ **Résultat** : Les styles définis dans `Styles.xaml` sont appliqués globalement à tous les contrôles de l’application.
+
+---
+
+## Étape 2 : Styles Spécifiques pour une Fenêtre
+
+Parfois, vous souhaitez que certaines fenêtres aient un style différent du style global. Voici comment définir des styles locaux pour une fenêtre particulière.
+
+1. **Ouvrez la fenêtre cible** (par exemple, `MainWindow.xaml`) et ajoutez une section `Window.Resources` pour y définir les styles spécifiques.
+
+2. **Définir un style pour un type de contrôle** dans `MainWindow.xaml` :
+
+   ```xml
+   <!-- MainWindow.xaml -->
+   <Window.Resources>
+       <!-- Style pour les TextBox de cette fenêtre uniquement -->
+       <Style TargetType="TextBox">
+           <Setter Property="Background" Value="#FFE0B2"/>
+           <Setter Property="FontWeight" Value="Bold"/>
+           <Setter Property="BorderBrush" Value="DarkOrange"/>
+       </Style>
+   </Window.Resources>
+
+   <Grid>
+       <!-- Utilisation du style local sur un TextBox -->
+       <TextBox Margin="10" Width="200" Text="Style spécifique pour cette fenêtre"/>
+   </Grid>
+   ```
+
+✅ **Résultat** : Les contrôles `TextBox` de cette fenêtre auront un fond orange clair et un contour orange foncé, ce qui remplace le style global pour cette fenêtre.
+
+---
+
+## Étape 3 : Ressources Globales (Couleurs, Polices, et Tailles)
+
+Les ressources globales centralisent des valeurs réutilisables telles que les couleurs, les tailles de police, etc. Cela vous permet de gérer ces valeurs dans un seul fichier.
+
+1. **Ajouter un dictionnaire de ressources globales** :
+   - Dans le dossier `Resources`, ajoutez un fichier nommé `GlobalResources.xaml`.
+
+2. **Définir des ressources** dans `GlobalResources.xaml` :
+
+   ```xml
+   <!-- GlobalResources.xaml -->
+   <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+       <!-- Couleurs globales -->
+       <Color x:Key="PrimaryColor">#2196F3</Color>
+       <Color x:Key="SecondaryColor">#FFC107</Color>
+
+       <!-- Brushes (pinceaux) basés sur les couleurs -->
+       <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+       <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SecondaryColor}"/>
+   </ResourceDictionary>
+   ```
+
+3. **Utiliser les ressources globales** dans `Styles.xaml` :
+   - Ouvrez `Styles.xaml` et référez-vous aux ressources définies dans `GlobalResources.xaml` :
+
+   ```xml
+   <!-- Utilisation de la ressource PrimaryBrush dans les boutons -->
+   <Style TargetType="Button">
+       <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+       <Setter Property="Foreground" Value="White"/>
+   </Style>
+   ```
+
+4. **Ajouter les ressources globales à `App.xaml`** :
+   - Intégrez `GlobalResources.xaml` dans `App.xaml` pour les rendre accessibles à l’ensemble de l’application.
+
+   ```xml
+   <Application.Resources>
+       <ResourceDictionary>
+           <ResourceDictionary.MergedDictionaries>
+               <ResourceDictionary Source="Resources/GlobalResources.xaml"/>
+               <ResourceDictionary Source="Resources/Styles.xaml"/>
+           </ResourceDictionary.MergedDictionaries>
+       </ResourceDictionary>
+   </Application.Resources>
+   ```
+
+✅ **Résultat** : Vous pouvez maintenant utiliser des couleurs et des tailles de police uniformes dans toute l’application en utilisant les ressources définies.
+
+---
+
+## Étape 4 : Ressources Locales dans une Fenêtre
+
+En plus des ressources globales, vous pouvez définir des ressources locales pour une fenêtre spécifique. Cela est utile pour des éléments visuels qui ne sont utilisés que dans une seule fenêtre.
+
+1. **Définir des ressources locales** dans `MainWindow.xaml` :
+
+   ```xml
+   <!-- MainWindow.xaml -->
+   <Window.Resources>
+       <!-- Couleur de fond spécifique pour cette fenêtre -->
+       <SolidColorBrush x:Key="LocalBackgroundBrush" Color="#FFE0B2"/>
+   </Window.Resources>
+
+   <Grid Background="{StaticResource LocalBackgroundBrush}">
+       <!-- Contenu de la fenêtre ici -->
+   </Grid>
+   ```
+
+✅ **Résultat** : Cette couleur de fond est définie uniquement pour `MainWindow` et ne sera pas utilisée dans d'autres fenêtres.
+
+---
+
+# Conclusion
+
+Vous avez maintenant configuré des styles et des ressources dans votre application WPF ! Voici un résumé de ce que vous avez appris dans cette partie :
+
+1. **Styles globaux** – Uniformiser les contrôles dans l’ensemble de l’application.
+2. **Styles spécifiques aux fenêtres** – Personnaliser l’apparence dans une seule fenêtre.
+3. **Ressources globales** – Centraliser des valeurs réutilisables comme les couleurs et les tailles de police.
+4. **Ressources locales** – Définir des valeurs spécifiques pour une seule fenêtre.
+
+En utilisant des styles et des ressources de cette manière, vous rendez votre application WPF plus maintenable et visuellement cohérente.
