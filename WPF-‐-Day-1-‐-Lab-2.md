@@ -282,7 +282,6 @@ public class InventoryViewModel : ObservableCollection<Product>, INotifyProperty
                     <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" />
                     <GridViewColumn Header="Quantity" DisplayMemberBinding="{Binding Quantity}" />
                     <GridViewColumn Header="Price" DisplayMemberBinding="{Binding Price}" />
-
                 </GridView>
             </ListView.View>
         </ListView>
@@ -290,8 +289,8 @@ public class InventoryViewModel : ObservableCollection<Product>, INotifyProperty
         <!-- Formulaire d'ajout de produit -->
         <StackPanel Orientation="Horizontal" Margin="0,308,0,0">
             <TextBox Width="120" Text="{Binding Path= NewProduct.Name, Mode=TwoWay}"  />
-            <TextBox Width="80" Text="{Binding Path= NewProduct.Quantity, Mode=TwoWay}"  />
-            <TextBox Width="80" Text="{Binding Path= NewProduct.Price, Mode=TwoWay}"  />
+            <!-- ... Quantity ... -->
+            <!-- ... Price ... -->
             <Button Content="Add Product" Click="AddProduct_Click" />
         </StackPanel>
     </Grid>
@@ -332,9 +331,6 @@ namespace Wpf.Day1.Lab2
     }
 }
 ```
-
----
-
 ### Test
 Lancez l'application et rajouter un nouveau produit.
 
@@ -422,8 +418,6 @@ public class InventoryViewModel : ObservableObject
 
 **Explications** : 
 En utilisant `ObservableObject` de `CommunityToolkit.Mvvm`, le code est plus concis et facile à maintenir. Vous n'avez plus besoin d'implémenter manuellement `INotifyPropertyChanged`, ce qui rend la gestion des données dans WPF beaucoup plus propre et rapide.
-
----
 
 ## DataTemplate pour l’affichage des `Product` dans MainWindow.xaml
 
