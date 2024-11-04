@@ -376,160 +376,122 @@ L'attribut `[ObservableProperty]` permet de générer automatiquement la notific
 
 Pour intégrer `TaskNotifier` pour la gestion d'une barre de progression dans votre projet WPF, nous allons ajouter un mécanisme permettant de notifier l'interface utilisateur de l'état d'une tâche asynchrone, ce qui permettra de mettre à jour une barre de progression. Voici comment procéder : 
 
-## Utilisation du `TaskNotifier` pour les tâches asychrones
+Voici la tâche mise à jour pour votre projet WPF, intégrant les derniers ajustements que vous avez mentionnés, y compris la configuration de la `MainWindow` et de la `ProductListWindow`.
 
-### 8. Mise à jour de `InventoryViewModel` pour rajouter l'utilisation du `TaskNotifier`
+### 8. Afficher la liste des produits avec DataTemplates dans une nouvelle fenêtre
 
-Nous allons modifier la classe `InventoryViewModel` pour inclure un `TaskNotifier` qui gère la progression d'une tâche. Cela nécessitera de définir une propriété pour le `TaskNotifier` et d'implémenter la méthode qui simule une tâche asynchrone.
+**Instructions** : 
 
-**Nouveau code pour `InventoryViewModel`** :
+1. **Créer une nouvelle fenêtre `ProductListWindow.xaml` sous le dossier `Views`.**
+   
+   - **Fichier** : `ProductListWindow.xaml`
 
-```csharp
-using System.Collections.ObjectModel;
-using System.Threading.Tasks;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using Wpf.Day1.Lab2.Models;
+   ```xml
+   <Window x:Class="Wpf.Day1.Lab2.Views.ProductListWindow"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+           Title="Product List" Height="300" Width="400"
+           Background="#1E1E1E">
+       <Window.Resources>
+           <DropShadowEffect x:Key="DropShadowEffect" Color="#FF000000" Direction="315" ShadowDepth="5" BlurRadius="8" Opacity="0.5"/>
+       </Window.Resources>
+       <Grid>
+           <ListBox ItemsSource="{Binding}" Background="#2D2D2D" BorderBrush="#444444" BorderThickness="1">
+               <ListBox.ItemTemplate>
+                   <DataTemplate>
+                       <Border Background="#2D2D2D" Margin="5" CornerRadius="5" 
+                               Effect="{StaticResource DropShadowEffect}">
+                           <StackPanel Orientation="Horizontal" Margin="5">
+                               <TextBlock Text="{Binding Name}" Width="100" Margin="5" VerticalAlignment="Center"
+                                          Foreground="White" FontWeight="Bold" FontSize="16" FontFamily="Calibri"/>
+                               <TextBlock Text="{Binding Quantity}" Width="50" Margin="5" VerticalAlignment="Center"
+                                          Foreground="White" FontWeight="Bold" FontSize="16" FontFamily="Calibri"/>
+                               <TextBlock Text="{Binding Price}" Width="50" Margin="5" VerticalAlignment="Center"
+                                          Foreground="White" FontWeight="Bold" FontSize="16" FontFamily="Calibri"/>
+                               <TextBlock Text="{Binding Total}" Width="80" Margin="5" VerticalAlignment="Center"
+                                          Foreground="White" FontWeight="Bold" FontSize="16" FontFamily="Calibri"/>
+                           </StackPanel>
+                       </Border>
+                   </DataTemplate>
+               </ListBox.ItemTemplate>
+           </ListBox>
+       </Grid>
+   </Window>
+   ```
 
-namespace Wpf.Day1.Lab2.ViewModels
-{
-    public class InventoryViewModel : ObservableCollection<Product>
-    {
-        private Product newProduct;
+2. **Modifier `InventoryViewModel` pour ajouter une propriété `Total`.**
 
-        public Product NewProduct
-        {
-            get => newProduct;
-            set
-            {
-                if (newProduct != value)
-                {
-                    newProduct = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+   Vous devez ajouter une propriété `Total` qui calcule le total (Quantité * Prix) des produits dans votre `Product` model ou dans le `InventoryViewModel`.
 
-        public TaskNotifier TaskNotifier { get; private set; }
+   - **Modification dans le modèle `Product.cs`** :
 
-        public InventoryViewModel()
-        {
-            Add(new Product { Name = "Produit 1", Price = 150, Quantity = 5 });
-            Add(new Product { Name = "Produit 2", Price = 250, Quantity = 20 });
-            Add(new Product { Name = "Produit 3", Price = 350, Quantity = 35 });
+   ```csharp
+   public class Product
+   {
+       public string Name { get; set; }
+       public int Quantity { get; set; }
+       public decimal Price { get; set; }
 
-            TaskNotifier = new TaskNotifier();
-        }
+       // Propriété pour le total
+       public decimal Total => Quantity * Price;
+   }
+   ```
 
-        public async void AddNewProductAsync()
-        {
-            TaskNotifier.NotifyTaskStarted();
-            try
-            {
-                // Simuler une opération asynchrone
-                await Task.Delay(2000); // Simule un délai pour représenter une tâche en cours
+3. **Modifier `MainWindow.xaml` pour inclure un bouton qui ouvre `ProductListWindow`.**
 
-                Add(new Product
-                {
-                    Name = NewProduct.Name,
-                    Quantity = NewProduct.Quantity,
-                    Price = NewProduct.Price
-                });
+   - **Fichier** : `MainWindow.xaml`
 
-                // Réinitialisation de NewProduct pour la prochaine entrée
-                NewProduct = new Product();
-            }
-            finally
-            {
-                TaskNotifier.NotifyTaskCompleted();
-            }
-        }
-    }
-}
-```
+   ```xml
+   <Window x:Class="Wpf.Day1.Lab2.MainWindow"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+           xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+           xmlns:local="clr-namespace:Wpf.Day1.Lab2"
+           xmlns:localvm="clr-namespace:Wpf.Day1.Lab2.ViewModels"
+           mc:Ignorable="d"
+           Title="MainWindow" Height="400" Width="525">
+       <Grid>
+           <ListView x:Name="ProductListView">
+               <ListView.ItemsSource>
+                   <localvm:InventoryViewModel/>
+               </ListView.ItemsSource>
+               <ListView.View>
+                   <GridView>
+                       <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" />
+                       <GridViewColumn Header="Quantity" DisplayMemberBinding="{Binding Quantity}" />
+                       <GridViewColumn Header="Price" DisplayMemberBinding="{Binding Price}" />
+                   </GridView>
+               </ListView.View>
+           </ListView>
 
-### 9. Mise à jour de `MainWindow.xaml`, ajout de `ProgressBar`
+           <!-- Formulaire d'ajout de produit -->
+           <StackPanel Orientation="Horizontal" Margin="0,308,0,0">
+               <TextBox Width="120" Text="{Binding Path=NewProduct.Name, Mode=TwoWay}" />
+               <TextBox Width="80" Text="{Binding Path=NewProduct.Quantity, Mode=TwoWay}" />
+               <TextBox Width="80" Text="{Binding Path=NewProduct.Price, Mode=TwoWay}" />
+               <Button Content="Add Product" Click="AddProduct_Click" />
+           </StackPanel>
+           <Button Content="Full View Dark Mode" HorizontalAlignment="Left" Margin="0,283,0,0" VerticalAlignment="Top" Click="ShowProductList_Click" Width="131"/>
+       </Grid>
+   </Window>
+   ```
 
-Ajoutons une barre de progression dans l'interface utilisateur pour afficher l'état de la tâche. Cela se fera dans `MainWindow.xaml`.
+4. **Créer l’événement `ShowProductList_Click` dans `MainWindow.xaml.cs`.**
 
-**Exemple de XAML pour la barre de progression** :
+   - **Fichier** : `MainWindow.xaml.cs`
 
-```xml
-<Window x:Class="Wpf.Day1.Lab2.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Wpf.Day1.Lab2"
-        xmlns:localvm="clr-namespace:Wpf.Day1.Lab2.ViewModels"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="400" Width="525">
-    <Grid>
-        <ListView x:Name="ProductListView">
-            <ListView.ItemsSource>
-                <localvm:InventoryViewModel/>
-            </ListView.ItemsSource>
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" />
-                    <GridViewColumn Header="Quantity" DisplayMemberBinding="{Binding Quantity}" />
-                    <GridViewColumn Header="Price" DisplayMemberBinding="{Binding Price}" />
-                </GridView>
-            </ListView.View>
-        </ListView>
+   ```csharp
+   private void ShowProductList_Click(object sender, RoutedEventArgs e)
+   {
+       var productListWindow = new ProductListWindow();
+       productListWindow.DataContext = ProductListView.ItemsSource; // Lier la source de données
+       productListWindow.Show();
+   }
+   ```
 
-        <!-- Formulaire d'ajout de produit -->
-        <StackPanel Orientation="Horizontal" Margin="0,308,0,0">
-            <TextBox Width="120" Text="{Binding Path=NewProduct.Name, Mode=TwoWay}" />
-            <!-- ... Quantity ... -->
-            <!-- ... Price ... -->
-            <Button Content="Add Product" Click="AddProduct_Click" />
-        </StackPanel>
-
-        <!-- Barre de progression -->
-        <ProgressBar Width="200" Height="20" IsIndeterminate="True" Visibility="{Binding TaskNotifier.IsTaskRunning, Converter={StaticResource BooleanToVisibilityConverter}}" />
-    </Grid>
-</Window>
-```
-
-### 4. Mise à jour de `MainWindow.xaml.cs`
-
-Mettez à jour le code-behind pour appeler la méthode asynchrone lorsque l'utilisateur clique sur le bouton "Add Product".
-
-**Code pour `MainWindow.xaml.cs`** :
-
-```csharp
-using System.Windows;
-using Wpf.Day1.Lab2.Models;
-using Wpf.Day1.Lab2.ViewModels;
-
-namespace Wpf.Day1.Lab2
-{
-    public partial class MainWindow : Window
-    {
-        public InventoryViewModel ViewModel { get; set; }
-
-        public MainWindow()
-        {
-            InitializeComponent();
-            ViewModel = new InventoryViewModel();
-            ViewModel.NewProduct = new Product();
-            DataContext = ViewModel;
-        }
-
-        private void AddProduct_Click(object sender, RoutedEventArgs e)
-        {
-            ViewModel.AddNewProductAsync();
-            ProductListView.ItemsSource = ViewModel;
-        }
-    }
-}
-```
-
-### Résumé des Modifications
-
-1. **Ajout d'un `TaskNotifier` dans `InventoryViewModel`** pour gérer l'état de la tâche.
-2. **Ajout d'une méthode asynchrone `AddNewProductAsync`** qui simule une opération de longue durée pour démontrer l'utilisation de la barre de progression.
-3. **Mise à jour de l'interface utilisateur** dans `MainWindow.xaml` pour inclure une barre de progression qui s'affiche pendant que la tâche est en cours d'exécution.
-
-Ces modifications permettent d'utiliser `TaskNotifier` pour gérer une barre de progression en fonction des opérations asynchrones, offrant ainsi une meilleure expérience utilisateur lors de l'ajout de nouveaux produits.
+### Résumé des modifications :
+- Création d'une nouvelle fenêtre pour afficher la liste des produits en utilisant un `DataTemplate`.
+- Ajout d'une propriété `Total` dans le modèle `Product`.
+- Intégration d'un bouton dans `MainWindow` pour ouvrir la nouvelle fenêtre.
+- Association des données de `ProductListView` à `ProductListWindow`.
