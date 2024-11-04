@@ -204,7 +204,149 @@ public class UserViewModel : INotifyPropertyChanged
 }
 ```
 
-# Étape 8 : Ressources de la fenêtre - DataContext pour le formulaire
+Bien sûr, voici la suite de la traduction à partir de l'Étape 8 :
+
+---
+
+# Étape 8 : Ressource de fenêtre - DataContext pour le formulaire
 
 ## Description
-Ajoutez une liaison de données à `UserViewModel` dans la grille.
+Ajoutez une liaison de données (`data binding`) à `UserViewModel` dans la grille.
+
+### Code 
+
+Ajoutez une ressource de fenêtre pour référencer le `UserViewModel` :
+
+```xml
+<Window.Resources>
+    <local:UserViewModel x:Key="UserViewModelInstance"/>
+</Window.Resources>
+```
+
+Ensuite, définissez le contexte de données pour la grille afin d'utiliser les propriétés du `UserViewModel` comme source de données pour les éléments du formulaire :
+
+```xml
+<Grid DataContext="{StaticResource UserViewModelInstance}">
+    <!-- éléments de formulaire ici -->
+</Grid>
+```
+
+Ajoutez la liaison (`binding`) pour les propriétés `Name` et `Age` dans les champs de texte :
+
+```xml
+<TextBox Grid.Row="0" Grid.Column="1" Margin="5" Text="{Binding Name}"/>
+<TextBox Grid.Row="1" Grid.Column="1" Margin="5" Text="{Binding Age}"/>
+```
+
+Votre formulaire est maintenant connecté aux propriétés `Name` et `Age` du `UserViewModel`.
+
+---
+
+# Étape 9 : Ressource de fenêtre - style pour les entrées de formulaire
+
+## Description
+Ajoutez un style pour les entrées du formulaire via les ressources de la fenêtre. Collez le code ci-dessous dans la balise `Window.Resources`.
+
+### Code 
+
+```xml
+<Window.Resources>
+    <!-- Style pour les TextBox aplaties -->
+    <Style x:Key="FlatTextBox" TargetType="TextBox">
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="Gray"/>
+        <Setter Property="Padding" Value="5"/>
+        <Setter Property="Margin" Value="5"/>
+    </Style>
+    <!-- Style pour les ComboBox aplaties -->
+    <Style x:Key="FlatComboBox" TargetType="ComboBox">
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="Gray"/>
+        <Setter Property="Padding" Value="5"/>
+        <Setter Property="Margin" Value="5"/>
+    </Style>
+</Window.Resources>
+```
+
+Ensuite, appliquez le style en utilisant la clé `x:Key` dans les contrôles de l'interface utilisateur :
+
+```xml
+<TextBox Grid.Row="0" Grid.Column="1" Margin="5" Style="{StaticResource FlatTextBox}" Text="{Binding Name}"/>
+<TextBox Grid.Row="1" Grid.Column="1" Margin="5" Style="{StaticResource FlatTextBox}" Text="{Binding Age}"/>
+<ComboBox Grid.Row="2" Grid.Column="1" Margin="5" Style="{StaticResource FlatComboBox}">
+    <ComboBoxItem>État 1</ComboBoxItem>
+    <ComboBoxItem>État 2</ComboBoxItem>
+    <ComboBoxItem>État 3</ComboBoxItem>
+</ComboBox>
+```
+
+✅ Cela devrait maintenant ressembler à l’image fournie.
+
+---
+
+# Étape 10 : WrapPanel
+
+## Description
+Ajoutez un `WrapPanel` pour un menu vertical réactif avant la balise de fermeture de `DockPanel` principal.
+
+### Code 
+
+```xml
+<!-- Grille pour les boutons -->
+<WrapPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+    <Button Height="30px" Margin="10" Content="Bouton1"/>
+    <Button Height="30px" Margin="10" Content="Bouton2"/>
+    <Button Height="30px" Margin="10" Content="Bouton3"/>
+    <Button Height="30px" Margin="10" Content="Bouton4"/>
+    <Button Height="30px" Margin="10" Content="Bouton5"/>
+    <Button Height="30px" Margin="10" Content="Bouton6"/>
+</WrapPanel>
+```
+
+✅ Exécutez l'application et essayez de redimensionner la fenêtre horizontalement pour voir le menu de boutons changer de position en fonction de la taille de la fenêtre.
+
+---
+
+# Étape 11 : Animation
+
+## Description
+Ajoutez une animation qui sera appliquée au `Canvas` après le clic sur le bouton de soumission.
+
+### Code 
+
+Dans le code-behind de la fenêtre principale, ajoutez la méthode suivante pour démarrer l'animation :
+
+```csharp
+using System.Windows;
+using System.Windows.Media.Animation;
+
+public partial class MainWindow : Window
+{
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+
+    private void AnimateCanvas()
+    {
+        DoubleAnimation animation = new DoubleAnimation();
+        animation.From = 1.0;
+        animation.To = 0.5;
+        animation.Duration = new Duration(TimeSpan.FromSeconds(1));
+        firstCanvas.BeginAnimation(OpacityProperty, animation);
+    }
+
+    private void SubmitButton_Click(object sender, RoutedEventArgs e)
+    {
+        AnimateCanvas();
+    }
+}
+```
+
+Dans la balise du bouton de soumission, enregistrez l'événement `Click` pour lancer l'animation :
+
+```xml
+<Button Grid.Row="3" Grid.Column="1" Margin="5" HorizontalAlignment="Right" Width="100" Content="Soumettre" Click="SubmitButton_Click"/>
+```
+
+✅ Maintenant, en appuyant sur le bouton "Soumettre", vous verrez l'animation appliquée au `Canvas` sur la gauche.
