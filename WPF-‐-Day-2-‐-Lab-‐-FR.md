@@ -302,32 +302,7 @@ Ajoutez une animation qui sera appliquée au `Canvas` après le clic sur le bout
 
 Dans le code-behind de la fenêtre principale, ajoutez la méthode suivante pour démarrer l'animation :
 
-```csharp
-using System.Windows;
-using System.Windows.Media.Animation;
-
-public partial class MainWindow : Window
-{
-    public MainWindow()
-    {
-        InitializeComponent();
-    }
-
-    private void AnimateCanvas()
-    {
-        DoubleAnimation animation = new DoubleAnimation();
-        animation.From = 1.0;
-        animation.To = 0.5;
-        animation.Duration = new Duration(TimeSpan.FromSeconds(1));
-        firstCanvas.BeginAnimation(OpacityProperty, animation);
-    }
-
-    private void SubmitButton_Click(object sender, RoutedEventArgs e)
-    {
-        AnimateCanvas();
-    }
-}
-```
+![image](https://github.com/user-attachments/assets/7ef192d3-b802-4f6c-a8cd-0c685ebb62b3)
 
 Dans la balise du bouton de soumission, enregistrez l'événement `Click` pour lancer l'animation :
 
