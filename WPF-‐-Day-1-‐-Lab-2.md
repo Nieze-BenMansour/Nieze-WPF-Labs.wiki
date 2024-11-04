@@ -21,35 +21,8 @@ Dans `Models`, créez une classe `Product` avec les propriétés suivantes : `Na
 
 **Exemple de Code** :
 
-```csharp
-using System.ComponentModel;
+![image](https://github.com/user-attachments/assets/fa5c7bfe-a69b-4a41-8c16-e901c1c4b315)
 
-public class Product
-{
-    private string name;
-    // ...
-    // ...
-
-    public string Name
-    {
-        get => name;
-        set
-        {
-            name = value;
-        }
-    }
-
-    public int Quantity
-    {
-        // ...
-    }
-
-    public decimal Price
-    {
-        // ...
-    }
-}
-```
 
 ### 3. Création de InventoryViewModel avec ObservableCollection
 **Instructions** :
