@@ -73,7 +73,13 @@ public class InventoryViewModel : ObservableCollection<Product>
 }
 ```
 
-Dans `MainWindow.xaml.cs` :
+### 4. Liaison de données avec DataContext
+
+**Instructions** :
+
+1. Dans `MainWindow.cs.xaml`, rajouter l'affectation du DataContext par 'InventoryViewModel'.
+
+**Exemple de CSharp** 
 
 ```csharp
 public partial class MainWindow : Window
@@ -85,12 +91,7 @@ public partial class MainWindow : Window
     }
 }
 ```
-
-### 4. Liaison de données avec TwoWay et OneWay
-**Instructions** :
-1. Dans `MainWindow.xaml`, créez une interface pour afficher et modifier la liste des produits.
-2. Utilisez `TwoWay` binding pour permettre à l’utilisateur de modifier les informations d’un produit directement depuis l’interface.
-3. Utilisez `OneWay` binding pour afficher des informations calculées comme le `TotalInventoryValue` (valeur totale de l’inventaire).
+2. Dans `MainWindow.xaml`, créez une interface pour afficher et modifier la liste des produits.
 
 **Exemple de XAML** :
 
