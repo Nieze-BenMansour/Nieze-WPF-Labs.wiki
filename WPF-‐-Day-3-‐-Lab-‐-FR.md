@@ -45,7 +45,7 @@ Voici un design de base pour l'interface principale :
 
         <!-- Formulaire pour ajouter une tâche -->
         <StackPanel Orientation="Horizontal" Margin="10,350,10,10">
-            <TextBox Width="200" Text="{Binding NewTask.Name, Mode=TwoWay}" PlaceholderText="Task Name" />
+            <TextBox Width="200" Text="{Binding NewTask.Name, Mode=TwoWay}" />
             <TextBox Width="100" Text="{Binding NewTask.Budget, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}">
                 <TextBox.ToolTip>
                     <ToolTip Content="Entrez un montant valide en euros." />
