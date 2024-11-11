@@ -251,42 +251,7 @@ Voici la tâche mise à jour pour votre projet WPF, intégrant les derniers ajus
 
    - **Fichier** : `MainWindow.xaml`
 
-   ```xml
-   <Window x:Class="Wpf.Day1.Lab2.MainWindow"
-           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-           xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-           xmlns:local="clr-namespace:Wpf.Day1.Lab2"
-           xmlns:localvm="clr-namespace:Wpf.Day1.Lab2.ViewModels"
-           mc:Ignorable="d"
-           Title="MainWindow" Height="400" Width="525">
-       <Grid>
-           <ListView x:Name="ProductListView">
-               <ListView.ItemsSource>
-                   <localvm:InventoryViewModel/>
-               </ListView.ItemsSource>
-               <ListView.View>
-                   <GridView>
-                       <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" />
-                       <GridViewColumn Header="Quantity" DisplayMemberBinding="{Binding Quantity}" />
-                       <GridViewColumn Header="Price" DisplayMemberBinding="{Binding Price}" />
-                   </GridView>
-               </ListView.View>
-           </ListView>
-
-           <!-- Formulaire d'ajout de produit -->
-           <StackPanel Orientation="Horizontal" Margin="0,308,0,0">
-               <TextBox Width="120" Text="{Binding Path=NewProduct.Name, Mode=TwoWay}" />
-               <TextBox Width="80" Text="{Binding Path=NewProduct.Quantity, Mode=TwoWay}" />
-               <TextBox Width="80" Text="{Binding Path=NewProduct.Price, Mode=TwoWay}" />
-               <Button Content="Add Product" Click="AddProduct_Click" />
-           </StackPanel>
-           <Button Content="Full View Dark Mode" HorizontalAlignment="Left" Margin="0,283,0,0"
-                   VerticalAlignment="Top" Click="ShowProductList_Click" Width="131"/>
-       </Grid>
-   </Window>
-   ```
+  ![image](https://github.com/user-attachments/assets/97725d17-fb6b-4430-81e5-862e1d8e4d19)
 
 4. **Créer l’événement `ShowProductList_Click` dans `MainWindow.xaml.cs`.**
 
