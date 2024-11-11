@@ -159,40 +159,8 @@ public class InventoryViewModel : ObservableCollection<Product>, INotifyProperty
 
    Dans `MainWindow.xaml`, configurons des champs de saisie pour ajouter un produit, liés en `TwoWay` data binding à `NewProduct`. Un bouton permettra de déclencher l'ajout du produit dans la collection.
 
-```xml
-<Window x:Class="Wpf.Day1.Lab2.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Wpf.Day1.Lab2"
-        xmlns:localvm="clr-namespace:Wpf.Day1.Lab2.ViewModels"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="400" Width="525">
-    <Grid>
-        <ListView x:Name="ProductListView">
-            <ListView.ItemsSource>
-                <localvm:InventoryViewModel/>
-            </ListView.ItemsSource>
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" />
-                    <GridViewColumn Header="Quantity" DisplayMemberBinding="{Binding Quantity}" />
-                    <GridViewColumn Header="Price" DisplayMemberBinding="{Binding Price}" />
-                </GridView>
-            </ListView.View>
-        </ListView>
+![image](https://github.com/user-attachments/assets/7536067f-0e4b-46d3-8440-382693000e4c)
 
-        <!-- Formulaire d'ajout de produit -->
-        <StackPanel Orientation="Horizontal" Margin="0,308,0,0">
-            <TextBox Width="120" Text="{Binding Path= NewProduct.Name, Mode=TwoWay}"  />
-            <!-- ... Quantity ... -->
-            <!-- ... Price ... -->
-            <Button Content="Add Product" Click="AddProduct_Click" />
-        </StackPanel>
-    </Grid>
-</Window>
-```
 
 4. **Gestion du Click pour Ajouter un Produit**
 
