@@ -92,65 +92,9 @@ Dans `Models`, créez une classe `Product` avec les propriétés suivantes : `Na
 
    Implémentons `INotifyPropertyChanged` dans `Product` pour que toute modification d’une propriété soit notifiée automatiquement, et que l'interface soit actualisée en conséquence.
 
-   ```csharp
-   using System.ComponentModel;
-   using System.Runtime.CompilerServices;
+  
+![image](https://github.com/user-attachments/assets/e5dcd25a-9040-4620-9e39-fccdb5592976)
 
-   namespace Wpf.Day1.Lab2.Models
-   {
-       public class Product : INotifyPropertyChanged
-       {
-           private string name;
-           private int quantity;
-           private decimal price;
-
-           public string Name
-           {
-               get => name;
-               set
-               {
-                   if (name != value)
-                   {
-                       name = value;
-                       OnPropertyChanged();
-                   }
-               }
-           }
-
-           public int Quantity
-           {
-               get => quantity;
-               set
-               {
-                   if (quantity != value)
-                   {
-                       quantity = value;
-                       OnPropertyChanged();
-                   }
-               }
-           }
-
-           public decimal Price
-           {
-               get => price;
-               set
-               {
-                   if (price != value)
-                   {
-                       price = value;
-                       OnPropertyChanged();
-                   }
-               }
-           }
-
-           public event PropertyChangedEventHandler PropertyChanged;
-           protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
-           {
-               PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-           }
-       }
-   }
-   ```
 
 2. **Mise à Jour du `InventoryViewModel`**
 
