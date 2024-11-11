@@ -282,7 +282,8 @@ Voici la tâche mise à jour pour votre projet WPF, intégrant les derniers ajus
                <TextBox Width="80" Text="{Binding Path=NewProduct.Price, Mode=TwoWay}" />
                <Button Content="Add Product" Click="AddProduct_Click" />
            </StackPanel>
-           <Button Content="Full View Dark Mode" HorizontalAlignment="Left" Margin="0,283,0,0" VerticalAlignment="Top" Click="ShowProductList_Click" Width="131"/>
+           <Button Content="Full View Dark Mode" HorizontalAlignment="Left" Margin="0,283,0,0"
+                   VerticalAlignment="Top" Click="ShowProductList_Click" Width="131"/>
        </Grid>
    </Window>
    ```
