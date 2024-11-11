@@ -22,14 +22,7 @@ Ajoutez des éléments de droits d’auteur à côté des boutons de menu centr�
 
 ### Code
 
-```xml
-<!-- Droits d’auteur -->
-<TextBlock DockPanel.Dock="Bottom" Background="LightYellow" HorizontalAlignment="Left" Padding="5">
-    <Run Text="Copyright © "/>
-    <Run Text="2024"/>
-    <Run Text=" Votre Nom de Société. Tous droits réservés."/>
-</TextBlock>
-```
+![image](https://github.com/user-attachments/assets/eb4c0a3d-0608-4e91-9671-380285fd225a)
 
 ✅ Le résultat devrait ressembler à ceci :
 
