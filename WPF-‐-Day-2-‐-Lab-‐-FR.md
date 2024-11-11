@@ -35,23 +35,7 @@ Ajoutez le contenu des éléments Canvas à côté des zones de texte des droits
 
 ### Code
 
-```xml
-<!-- Éléments Canvas -->
-<StackPanel x:Name="canvasContainer" DockPanel.Dock="Left" Background="Lavender">
-    <!-- Premier carré Canvas -->
-    <Canvas x:Name="firstCanvas" Width="100" Height="100" Background="Red" Margin="5">
-        <Rectangle Width="100" Height="100" Fill="Blue"/>
-    </Canvas>
-    <!-- Canvas cercle -->
-    <Canvas x:Name="circleCanvas" Width="100" Height="100" Background="Green" Margin="5">
-        <Ellipse Width="100" Height="100" Fill="Yellow"/>
-    </Canvas>
-    <!-- Deuxième carré Canvas -->
-    <Canvas x:Name="secondCanvas" Width="100" Height="100" Background="Orange" Margin="5">
-        <Rectangle Width="100" Height="100" Fill="Purple"/>
-    </Canvas>
-</StackPanel>
-```
+![image](https://github.com/user-attachments/assets/84c3862e-f60b-422d-8036-463ac4630b0c)
 
 ✅ Le résultat devrait ressembler à ceci :
 
@@ -64,21 +48,8 @@ Créez un DockPanel principal et ajoutez-y des boutons horizontaux.
 
 ### Code
 
-```xml
-<DockPanel Background="Bisque">
-    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch">
-        <!-- Grille pour les boutons -->
-        <WrapPanel HorizontalAlignment="Center" VerticalAlignment="Top">
-            <Button Height="30px" Margin="10,10,10,10" Content="Bouton1"/>
-            <Button Height="30px" Margin="10,10,10,10" Content="Bouton2"/>
-            <Button Height="30px" Margin="10,10,10,10" Content="Bouton3"/>
-            <Button Height="30px" Margin="10,10,10,10" Content="Bouton4"/>
-            <Button Height="30px" Margin="10,10,10,10" Content="Bouton5"/>
-            <Button Height="30px" Margin="10,10,10,10" Content="Bouton6"/>
-        </WrapPanel>
-    </StackPanel>
-</DockPanel>
-```
+![image](https://github.com/user-attachments/assets/8a455621-3475-4e92-b52d-f4b0bc46ab5d)
+
 
 ✅ Le résultat devrait ressembler à ceci :
 
@@ -165,24 +136,7 @@ Ajoutez un style pour les entrées du formulaire via les ressources de la fenêt
 
 ### Code 
 
-```xml
-<Window.Resources>
-    <!-- Style pour les TextBox aplaties -->
-    <Style x:Key="FlatTextBox" TargetType="TextBox">
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="BorderBrush" Value="Gray"/>
-        <Setter Property="Padding" Value="5"/>
-        <Setter Property="Margin" Value="5"/>
-    </Style>
-    <!-- Style pour les ComboBox aplaties -->
-    <Style x:Key="FlatComboBox" TargetType="ComboBox">
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="BorderBrush" Value="Gray"/>
-        <Setter Property="Padding" Value="5"/>
-        <Setter Property="Margin" Value="5"/>
-    </Style>
-</Window.Resources>
-```
+![image](https://github.com/user-attachments/assets/2bde6e13-225f-481b-9b39-8676ac764c2a)
 
 Ensuite, appliquez le style en utilisant la clé `x:Key` dans les contrôles de l'interface utilisateur :
 
