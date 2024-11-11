@@ -254,15 +254,7 @@ Les styles globaux permettent d'uniformiser l’apparence des contrôles dans to
 3. **Intégrer le dictionnaire de ressources** dans `App.xaml` :
    - Ouvrez `App.xaml` et ajoutez une référence à `Styles.xaml` pour rendre les styles globaux disponibles dans toute l'application.
 
-   ```xml
-   <Application.Resources>
-       <ResourceDictionary>
-           <ResourceDictionary.MergedDictionaries>
-               <ResourceDictionary Source="Resources/Styles.xaml"/>
-           </ResourceDictionary.MergedDictionaries>
-       </ResourceDictionary>
-   </Application.Resources>
-   ```
+  ![image](https://github.com/user-attachments/assets/e217e161-14dd-4905-a4f7-5753a8694582)
 
 ✅ **Résultat** : Les styles définis dans `Styles.xaml` sont appliqués globalement à tous les contrôles de l’application.
 
@@ -276,22 +268,7 @@ Parfois, vous souhaitez que certaines fenêtres aient un style différent du sty
 
 2. **Définir un style pour un type de contrôle** dans `MainWindow.xaml` :
 
-   ```xml
-   <!-- MainWindow.xaml -->
-   <Window.Resources>
-       <!-- Style pour les TextBox de cette fenêtre uniquement -->
-       <Style TargetType="TextBox">
-           <Setter Property="Background" Value="#FFE0B2"/>
-           <Setter Property="FontWeight" Value="Bold"/>
-           <Setter Property="BorderBrush" Value="DarkOrange"/>
-       </Style>
-   </Window.Resources>
-
-   <Grid>
-       <!-- Utilisation du style local sur un TextBox -->
-       <TextBox Margin="10" Width="200" Text="Style spécifique pour cette fenêtre"/>
-   </Grid>
-   ```
+   ![image](https://github.com/user-attachments/assets/ec94dc3b-7401-4222-8321-dab47792eeea)
 
 ✅ **Résultat** : Les contrôles `TextBox` de cette fenêtre auront un fond orange clair et un contour orange foncé, ce qui remplace le style global pour cette fenêtre.
 
@@ -323,27 +300,14 @@ Les ressources globales centralisent des valeurs réutilisables telles que les c
 3. **Utiliser les ressources globales** dans `Styles.xaml` :
    - Ouvrez `Styles.xaml` et référez-vous aux ressources définies dans `GlobalResources.xaml` :
 
-   ```xml
-   <!-- Utilisation de la ressource PrimaryBrush dans les boutons -->
-   <Style TargetType="Button">
-       <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
-       <Setter Property="Foreground" Value="White"/>
-   </Style>
-   ```
+![image](https://github.com/user-attachments/assets/06af960d-911a-404c-8084-2d0e90e109cb)
+
 
 4. **Ajouter les ressources globales à `App.xaml`** :
    - Intégrez `GlobalResources.xaml` dans `App.xaml` pour les rendre accessibles à l’ensemble de l’application.
 
-   ```xml
-   <Application.Resources>
-       <ResourceDictionary>
-           <ResourceDictionary.MergedDictionaries>
-               <ResourceDictionary Source="Resources/GlobalResources.xaml"/>
-               <ResourceDictionary Source="Resources/Styles.xaml"/>
-           </ResourceDictionary.MergedDictionaries>
-       </ResourceDictionary>
-   </Application.Resources>
-   ```
+![image](https://github.com/user-attachments/assets/0dbfd76b-9c0c-49fc-a927-7fdbd08e612a)
+
 
 ✅ **Résultat** : Vous pouvez maintenant utiliser des couleurs et des tailles de police uniformes dans toute l’application en utilisant les ressources définies.
 
@@ -355,17 +319,8 @@ En plus des ressources globales, vous pouvez définir des ressources locales pou
 
 1. **Définir des ressources locales** dans `MainWindow.xaml` :
 
-   ```xml
-   <!-- MainWindow.xaml -->
-   <Window.Resources>
-       <!-- Couleur de fond spécifique pour cette fenêtre -->
-       <SolidColorBrush x:Key="LocalBackgroundBrush" Color="#FFE0B2"/>
-   </Window.Resources>
+![image](https://github.com/user-attachments/assets/847fa2a9-57fc-4f0c-bc51-a124ee1938c5)
 
-   <Grid Background="{StaticResource LocalBackgroundBrush}">
-       <!-- Contenu de la fenêtre ici -->
-   </Grid>
-   ```
 
 ✅ **Résultat** : Cette couleur de fond est définie uniquement pour `MainWindow` et ne sera pas utilisée dans d'autres fenêtres.
 
