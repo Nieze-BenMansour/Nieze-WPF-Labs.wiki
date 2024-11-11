@@ -1,5 +1,3 @@
-Voici une version complète et mise à jour du TP pour le développement d'une application de To-Do list flat design, intégrant des dossiers structurés pour améliorer la maintenabilité et la réutilisabilité de votre code.
-
 ### Objectif du TP
 Créer une application WPF de To-Do list utilisant un design flat, avec des fonctionnalités avancées telles que des templates personnalisés, des convertisseurs de valeurs pour la gestion des devises (en euro) et des validations spécifiques. L'application sera bien organisée avec une structure de dossiers.
 
