@@ -2,7 +2,7 @@
 
 ![ControlTemplates xaml](https://github.com/user-attachments/assets/f17c810f-85d8-4cbf-aa90-c1937738b311)
 
-### 2. **Modifiez le fichier `CustomWindowChrome.xaml` pour utiliser les templates :**
+### 2. **Créez le fichier `CustomWindowChrome.xaml` pour utiliser les templates :**
 
 ![CustomWindowChrome xaml](https://github.com/user-attachments/assets/4a2c4080-e4cc-4865-b1e2-1ecd980dd29d)
 
