@@ -28,30 +28,12 @@ Nous allons créer une application simple de gestion de contacts. L'interface co
 
 ### Étape 5 : Création des règles de validation (`ValidationRules/NomValidationRule.cs` et `ValidationRules/EmailValidationRule.cs`)
 **NomValidationRule.cs**
+
 ![image](https://github.com/user-attachments/assets/079634be-6b12-4087-86b8-40219a07e725)
 
 **EmailValidationRule.cs**
-```csharp
-using System.Globalization;
-using System.Text.RegularExpressions;
-using System.Windows.Controls;
 
-namespace GestionContactsApp.ValidationRules
-{
-    public class EmailValidationRule : ValidationRule
-    {
-        public override ValidationResult Validate(object value, CultureInfo cultureInfo)
-        {
-            var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-            if (value == null || !Regex.IsMatch(value.ToString(), emailPattern))
-            {
-                return new ValidationResult(false, "L'email n'est pas valide.");
-            }
-            return ValidationResult.ValidResult;
-        }
-    }
-}
-```
+![image](https://github.com/user-attachments/assets/dfbdc48d-530e-46cd-85ea-fbb86195f33f)
 
 ### Étape 6 : Configuration des ressources
 Ajoute les convertisseurs et les modèles de validation comme ressources :
