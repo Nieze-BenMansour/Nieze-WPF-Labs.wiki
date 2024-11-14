@@ -4,104 +4,12 @@
 
 ### 2. **Modifiez le fichier `CustomWindowChrome.xaml` pour utiliser les templates :**
 
-```xml
-<Window x:Class="CustomWindowUI.CustomWindowChrome"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="CustomChromeWindowSample"
-        WindowStyle="None" 
-        Width="348" Height="321"
-        MinWidth="100" MinHeight="100"
-        AllowsTransparency="True" 
-        Background="Transparent"
-        MouseLeftButtonDown="Window_MouseLeftButtonDown">
-
-    <!-- Chargement des ressources -->
-    <Window.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="ControlTemplates.xaml" />
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
-    </Window.Resources>
-
-    <Border BorderBrush="DarkBlue" BorderThickness="10" CornerRadius="20" Background="White">
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-
-            <!-- Bouton de fermeture -->
-            <Button Name="closeButton" Grid.Column="1" TabIndex="0" Grid.Row="0" 
-                    Click="CloseButtonRectangle_Click" Width="50" Height="50" Margin="10"
-                    Template="{StaticResource CloseButtonTemplate}" />
-
-            <!-- Zone de redimensionnement -->
-            <Thumb Name="resizeThumb" Grid.Column="1" Grid.Row="2" Width="50" Height="50" 
-                   Cursor="SizeAll" Margin="10" ToolTip="Drag to resize" DragDelta="ResizeThumb_DragDelta"
-                   Template="{StaticResource ResizeThumbTemplate}" />
-        </Grid>
-    </Border>
-</Window>
-```
-
-### 3. **Mise à jour du fichier `App.xaml` :**
-
-```xml
-<Application x:Class="CustomWindowUI.App"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             StartupUri="CustomWindowChrome.xaml">
-    <Application.Resources>
-        <!-- D'autres ressources globales si nécessaire -->
-    </Application.Resources>
-</Application>
-```
+![CustomWindowChrome xaml](https://github.com/user-attachments/assets/4a2c4080-e4cc-4865-b1e2-1ecd980dd29d)
 
 ### 4. **Code-behind (`CustomWindowChrome.xaml.cs`) :**
 
-```csharp
-using System.Windows;
-using System.Windows.Input;
+![image](https://github.com/user-attachments/assets/603a3938-d8bc-46be-bcbb-cbbc455b8938)
 
-namespace CustomWindowUI
-{
-    public partial class CustomWindowChrome : Window
-    {
-        public CustomWindowChrome()
-        {
-            InitializeComponent();
-        }
-
-        private void CloseButtonRectangle_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
-
-        private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            DragMove();
-        }
-
-        private void ResizeThumb_DragDelta(object sender, System.Windows.Controls.Primitives.DragDeltaEventArgs e)
-        {
-            var desiredWidth = (int)(ActualWidth + e.HorizontalChange);
-            var minWidth = (int)(MinWidth + resizeThumb.Width + resizeThumb.Margin.Right);
-            Width = Math.Max(desiredWidth, minWidth);
-
-            var desiredHeight = (int)(ActualHeight + e.VerticalChange);
-            var minHeight = (int)(MinHeight + resizeThumb.Height + resizeThumb.Margin.Bottom);
-            Height = Math.Max(desiredHeight, minHeight);
-        }
-    }
-}
-```
 
 ### Explication :
 
