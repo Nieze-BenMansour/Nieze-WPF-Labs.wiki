@@ -23,35 +23,8 @@ Nous allons créer une application simple de gestion de contacts. L'interface co
 
 
 ### Étape 4 : Création des convertisseurs (`Converters/TelephoneConverter.cs`)
-```csharp
-using System;
-using System.Globalization;
-using System.Windows.Data;
+![image](https://github.com/user-attachments/assets/dd7a79bb-fcf4-4945-a443-e981905dc1ee)
 
-namespace GestionContactsApp.Converters
-{
-    public class TelephoneConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            if (value is string number && number.Length == 10)
-            {
-                return $"({number.Substring(0, 3)}) {number.Substring(3, 3)}-{number.Substring(6, 4)}";
-            }
-            return value;
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            if (value is string formattedNumber)
-            {
-                return formattedNumber.Replace("(", "").Replace(")", "").Replace(" ", "").Replace("-", "");
-            }
-            return value;
-        }
-    }
-}
-```
 
 ### Étape 5 : Création des règles de validation (`ValidationRules/NomValidationRule.cs` et `ValidationRules/EmailValidationRule.cs`)
 **NomValidationRule.cs**
