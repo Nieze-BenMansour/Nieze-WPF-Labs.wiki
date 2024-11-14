@@ -28,25 +28,7 @@ Nous allons créer une application simple de gestion de contacts. L'interface co
 
 ### Étape 5 : Création des règles de validation (`ValidationRules/NomValidationRule.cs` et `ValidationRules/EmailValidationRule.cs`)
 **NomValidationRule.cs**
-```csharp
-using System.Globalization;
-using System.Windows.Controls;
-
-namespace GestionContactsApp.ValidationRules
-{
-    public class NomValidationRule : ValidationRule
-    {
-        public override ValidationResult Validate(object value, CultureInfo cultureInfo)
-        {
-            if (value == null || string.IsNullOrWhiteSpace(value.ToString()))
-            {
-                return new ValidationResult(false, "Le nom ne peut pas être vide.");
-            }
-            return ValidationResult.ValidResult;
-        }
-    }
-}
-```
+![image](https://github.com/user-attachments/assets/079634be-6b12-4087-86b8-40219a07e725)
 
 **EmailValidationRule.cs**
 ```csharp
