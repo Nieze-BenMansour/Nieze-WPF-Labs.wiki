@@ -69,45 +69,5 @@ namespace GestionContactsApp
 ```
 
 **ContactViewModel.cs**
-```csharp
-public class ContactViewModel : INotifyPropertyChanged
-{
-    private string _nom;
-    private string _telephone;
-    private string _email;
 
-    public string Nom
-    {
-        get => _nom;
-        set
-        {
-            _nom = value;
-            OnPropertyChanged(nameof(Nom));
-        }
-    }
-
-    public string Telephone
-    {
-        get => _telephone;
-        set
-        {
-            _telephone = value;
-            OnPropertyChanged(nameof(Telephone));
-        }
-    }
-
-    public string Email
-    {
-        get => _email;
-        set
-        {
-            _email = value;
-            OnPropertyChanged(nameof(Email));
-        }
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    protected virtual void OnPropertyChanged(string propertyName) =>
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-}
-```
+![image](https://github.com/user-attachments/assets/670d8c6b-7ab5-464e-9727-1977b08ab576)
