@@ -19,50 +19,8 @@ Nous allons créer une application simple de gestion de contacts. L'interface co
 - `ValidationRules`: Dossier contenant les règles de validation.
 
 ### Étape 3 : Implémentation de l'interface utilisateur (`MainWindow.xaml`)
-```xml
-<Window x:Class="GestionContactsApp.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="clr-namespace:GestionContactsApp"
-        Title="Gestion des Contacts" Height="350" Width="400">
-    <Grid Margin="10">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        <TextBox Grid.Row="0" Name="NomTextBox" Width="300" Margin="0,5"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}">
-            <TextBox.Text>
-                <Binding Path="Nom" UpdateSourceTrigger="PropertyChanged">
-                    <Binding.ValidationRules>
-                        <local:NomValidationRule/>
-                    </Binding.ValidationRules>
-                </Binding>
-            </TextBox.Text>
-        </TextBox>
+![image](https://github.com/user-attachments/assets/3b769adb-db1f-4846-b3db-0b1e30cf1606)
 
-        <TextBox Grid.Row="1" Name="TelephoneTextBox" Width="300" Margin="0,5">
-            <TextBox.Text>
-                <Binding Path="Telephone" Converter="{StaticResource TelephoneConverter}"/>
-            </TextBox.Text>
-        </TextBox>
-
-        <TextBox Grid.Row="2" Name="EmailTextBox" Width="300" Margin="0,5">
-            <TextBox.Text>
-                <Binding Path="Email" UpdateSourceTrigger="PropertyChanged">
-                    <Binding.ValidationRules>
-                        <local:EmailValidationRule/>
-                    </Binding.ValidationRules>
-                </Binding>
-            </TextBox.Text>
-        </TextBox>
-
-        <Button Grid.Row="3" Content="Enregistrer" Width="100" Margin="0,10,0,0" HorizontalAlignment="Left"/>
-    </Grid>
-</Window>
-```
 
 ### Étape 4 : Création des convertisseurs (`Converters/TelephoneConverter.cs`)
 ```csharp
